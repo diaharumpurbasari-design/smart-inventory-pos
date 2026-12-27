@@ -1,0 +1,15 @@
+﻿node_modules/
+vendor/
+.env
+.env.local
+.env.*.local
+.gradle/
+.idea/
+build/
+dist/
+local.properties
+__pycache__/
+.ipynb_checkpoints/
+*.log
+.DS_Store
+Thumbs.db

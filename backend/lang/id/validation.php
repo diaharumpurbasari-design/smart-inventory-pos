@@ -1,0 +1,56 @@
+<?php
+
+return [
+    'required' => ':attribute wajib diisi.',
+    'string' => ':attribute harus berupa teks.',
+    'numeric' => ':attribute harus berupa angka.',
+    'integer' => ':attribute harus berupa bilangan bulat.',
+    'email' => ':attribute harus berupa alamat email yang valid.',
+    'unique' => ':attribute sudah digunakan.',
+    'exists' => ':attribute yang dipilih tidak ditemukan.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'boolean' => ':attribute harus berupa nilai benar/salah.',
+    'date' => ':attribute harus berupa tanggal yang valid.',
+    'image' => ':attribute harus berupa file gambar.',
+    'mimes' => ':attribute harus bertipe: :values.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'array' => ':attribute harus berupa daftar item.',
+
+    'min' => [
+        'numeric' => ':attribute minimal :min.',
+        'string' => ':attribute minimal :min karakter.',
+        'file' => ':attribute minimal :min KB.',
+        'array' => ':attribute minimal memiliki :min item.',
+    ],
+
+    'max' => [
+        'numeric' => ':attribute maksimal :max.',
+        'string' => ':attribute maksimal :max karakter.',
+        'file' => ':attribute maksimal :max KB.',
+        'array' => ':attribute maksimal memiliki :max item.',
+    ],
+
+    'attributes' => [
+        'name' => 'Nama',
+        'email' => 'Email',
+        'password' => 'Password',
+        'current_password' => 'Password saat ini',
+        'role' => 'Role',
+        'category_id' => 'Kategori',
+        'sku' => 'Kode SKU',
+        'description' => 'Deskripsi',
+        'price' => 'Harga',
+        'stock' => 'Stok',
+        'min_stock' => 'Stok minimum',
+        'photo' => 'Foto barang',
+        'item_id' => 'Barang',
+        'type' => 'Jenis mutasi',
+        'quantity' => 'Jumlah',
+        'notes' => 'Catatan',
+        'items' => 'Keranjang belanja',
+        'pay_amount' => 'Nominal pembayaran',
+        'app_name' => 'Nama aplikasi',
+        'tax_percentage' => 'Persentase pajak',
+        'currency' => 'Mata uang',
+    ],
+];
