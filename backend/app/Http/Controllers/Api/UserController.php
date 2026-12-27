@@ -122,6 +122,13 @@ class UserController extends Controller
             ], 422);
         }
 
+        if ($target->transactions()->exists() || $target->mutations()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'User tidak dapat dihapus karena sudah memiliki riwayat transaksi atau mutasi stok.',
+            ], 422);
+        }
+
         $name = $target->name;
         $target->delete();
 

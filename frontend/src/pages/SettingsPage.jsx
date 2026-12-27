@@ -85,8 +85,8 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24 text-zinc-500 gap-2">
-        <Loader2 className="w-5 h-5 animate-spin text-zinc-950" />
+      <div className="flex items-center justify-center py-24 text-[#8C7059] gap-2">
+        <Loader2 className="w-5 h-5 animate-spin text-[#7A4F32]" />
         <span className="text-xs font-medium">Memuat pengaturan...</span>
       </div>
     );
@@ -96,12 +96,12 @@ export default function SettingsPage() {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-page-in">
       <form
         onSubmit={handleSubmit}
-        className="lg:col-span-2 bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs space-y-4"
+        className="lg:col-span-2 card-soft rounded-2xl p-6 space-y-4"
         noValidate
       >
-        <div className="border-b border-zinc-200 pb-4">
-          <h2 className="text-base font-semibold text-zinc-950">Identitas Toko & Struk POS</h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
+        <div className="border-b border-[#EDE2D5] pb-4">
+          <h2 className="text-base font-semibold text-[#4A3323]">Identitas Toko & Struk POS</h2>
+          <p className="text-xs text-[#8C7059] mt-0.5">
             Pengaturan ini tampil di sidebar, header aplikasi, dan struk transaksi kasir.
           </p>
         </div>
@@ -186,7 +186,7 @@ export default function SettingsPage() {
             rows={2}
             value={form.receipt_footer}
             onChange={handleChange}
-            className="w-full p-3 rounded-lg border border-zinc-200 text-sm focus:outline-none focus:border-zinc-900"
+            className="w-full p-3 rounded-xl border border-[#E8DDD0] bg-[#FFFBF5] text-sm text-[#4A3323] focus:outline-none focus:border-[#7A4F32] focus:ring-2 focus:ring-[#FFE7B3]/60"
           />
         </Field>
 
@@ -194,7 +194,7 @@ export default function SettingsPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7A4F32] text-white text-xs font-semibold hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] transition-all cursor-pointer disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             {saving ? 'Menyimpan...' : 'Simpan Pengaturan'}
@@ -202,23 +202,23 @@ export default function SettingsPage() {
         </div>
       </form>
 
-      <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+      <div className="card-soft rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center mb-4">
-            <Database className="w-5 h-5 text-zinc-900" />
+          <div className="w-11 h-11 rounded-2xl bg-[#FFE7B3]/70 border border-[#F5C86A]/40 flex items-center justify-center mb-4">
+            <Database className="w-5 h-5 text-[#7A4F32]" />
           </div>
-          <h2 className="text-base font-semibold text-zinc-950">Backup Database SQL</h2>
-          <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
+          <h2 className="text-base font-semibold text-[#4A3323]">Backup Database SQL</h2>
+          <p className="text-xs text-[#8C7059] mt-1.5 leading-relaxed">
             Unduh salinan lengkap data barang, kategori, mutasi stok, transaksi POS, dan log aktivitas dalam format SQL.
           </p>
         </div>
 
-        <div className="pt-6 border-t border-zinc-100 mt-6">
+        <div className="pt-6 border-t border-[#EDE2D5] mt-6">
           <button
             type="button"
             onClick={handleBackup}
             disabled={downloading}
-            className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors cursor-pointer disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl bg-[#7A4F32] text-white text-xs font-semibold hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] transition-all cursor-pointer disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
             {downloading ? 'Menyiapkan Backup...' : 'Unduh Backup (.sql)'}

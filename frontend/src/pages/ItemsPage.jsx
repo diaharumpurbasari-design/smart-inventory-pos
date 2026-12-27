@@ -30,6 +30,11 @@ import EmptyState from '../components/ui/EmptyState';
 import Modal from '../components/ui/Modal';
 import ConfirmModal from '../components/ui/ConfirmModal';
 import Field, { inputClass } from '../components/ui/Field';
+import FilterPanel, {
+  FilterField,
+  FilterToggleButton,
+  filterControlClass,
+} from '../components/ui/FilterPanel';
 import {
   downloadBlobResponse,
   formatDateTime,
@@ -69,6 +74,16 @@ export default function ItemsPage() {
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
   const [sort, setSort] = useState({ column: 'created_at', dir: 'desc' });
+  const [filterOpen, setFilterOpen] = useState(searchParams.get('low_stock') === '1');
+
+  useEffect(() => {
+    const isLow = searchParams.get('low_stock') === '1';
+    setLowStockOnly(isLow);
+    if (isLow) setFilterOpen(true);
+    setPage(1);
+  }, [searchParams]);
+
+  const activeFilterCount = [categoryFilter, lowStockOnly ? '1' : ''].filter(Boolean).length;
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -275,86 +290,136 @@ export default function ItemsPage() {
   return (
     <div className="space-y-5 animate-page-in">
       {/* Bar Kontrol & Filter */}
-      <div className="bg-white border border-zinc-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2.5 flex-1">
-          <div className="relative min-w-[220px] flex-1 max-w-xs">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="card-soft rounded-2xl p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="relative min-w-[220px] flex-1 max-w-md">
+            <Search className="w-4 h-4 text-[#A48B73] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama barang atau SKU..."
-              className="w-full h-9 pl-9 pr-3 rounded-lg border border-zinc-200 text-sm focus:outline-none focus:border-zinc-900"
+              className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#E8DDD0] bg-[#FFFBF5] text-sm text-[#4A3323] placeholder:text-[#A48B73] focus:outline-none focus:border-[#7A5642] focus:ring-2 focus:ring-[#E1EEF9]"
             />
           </div>
 
-          <select
-            value={categoryFilter}
-            onChange={(e) => {
-              setCategoryFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 px-3 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700 focus:outline-none focus:border-zinc-900 cursor-pointer"
-          >
-            <option value="">Semua Kategori</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={() => {
-              setLowStockOnly((v) => !v);
-              setPage(1);
-            }}
-            className={`h-9 px-3 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
-              lowStockOnly
-                ? 'bg-zinc-950 text-white border-zinc-950'
-                : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50'
-            }`}
-          >
-            Stok Menipis
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <FilterToggleButton
+              open={filterOpen}
+              onToggle={() => setFilterOpen((v) => !v)}
+              activeCount={activeFilterCount}
+            />
+            {canManageInventory && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleExport}
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#BFE0CA] bg-[#DFF0E5]/70 text-xs font-semibold text-[#3C694B] hover:bg-[#DFF0E5] transition-colors cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Export
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(true)}
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[#B4CEE8] bg-[#E1EEF9]/70 text-xs font-semibold text-[#355A7D] hover:bg-[#E1EEF9] transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  Import
+                </button>
+                <button
+                  type="button"
+                  onClick={openCreate}
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#7A5642] text-white text-xs font-semibold hover:bg-[#624637] shadow-[0_4px_14px_-4px_rgba(122,86,66,0.45)] transition-all cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  Tambah Barang
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
-        {canManageInventory && (
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleExport}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-zinc-200 bg-white text-xs font-semibold text-zinc-700 hover:bg-zinc-50 cursor-pointer"
+        <FilterPanel
+          open={filterOpen}
+          onClose={() => setFilterOpen(false)}
+          activeCount={activeFilterCount}
+          onReset={() => {
+            setCategoryFilter('');
+            setLowStockOnly(false);
+            setPage(1);
+          }}
+        >
+          <FilterField label="Kategori Barang">
+            <select
+              value={categoryFilter}
+              onChange={(e) => {
+                setCategoryFilter(e.target.value);
+                setPage(1);
+              }}
+              className={filterControlClass}
             >
-              <Download className="w-3.5 h-3.5" />
-              Export
-            </button>
-            <button
-              type="button"
-              onClick={() => setImportOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-zinc-200 bg-white text-xs font-semibold text-zinc-700 hover:bg-zinc-50 cursor-pointer"
+              <option value="">Semua Kategori</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </FilterField>
+
+          <FilterField label="Status Stok">
+            <select
+              value={lowStockOnly ? 'low' : 'all'}
+              onChange={(e) => {
+                setLowStockOnly(e.target.value === 'low');
+                setPage(1);
+              }}
+              className={filterControlClass}
             >
-              <Upload className="w-3.5 h-3.5" />
-              Import
-            </button>
-            <button
-              type="button"
-              onClick={openCreate}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 cursor-pointer"
+              <option value="all">Semua Status Stok</option>
+              <option value="low">Hanya Stok Menipis</option>
+            </select>
+          </FilterField>
+
+          <FilterField label="Urutkan Berdasarkan">
+            <select
+              value={sort.column}
+              onChange={(e) => {
+                setSort((prev) => ({ ...prev, column: e.target.value }));
+                setPage(1);
+              }}
+              className={filterControlClass}
             >
-              <Plus className="w-4 h-4" />
-              Tambah Barang
-            </button>
-          </div>
-        )}
+              <option value="created_at">Terbaru Ditambahkan</option>
+              <option value="name">Nama Barang</option>
+              <option value="sku">Kode SKU</option>
+              <option value="price">Harga</option>
+              <option value="stock">Jumlah Stok</option>
+            </select>
+          </FilterField>
+
+          <FilterField label="Arah Urutan">
+            <select
+              value={sort.dir}
+              onChange={(e) => {
+                setSort((prev) => ({ ...prev, dir: e.target.value }));
+                setPage(1);
+              }}
+              className={filterControlClass}
+            >
+              <option value="desc">Turun (Z–A / Terbesar)</option>
+              <option value="asc">Naik (A–Z / Terkecil)</option>
+            </select>
+          </FilterField>
+        </FilterPanel>
       </div>
 
       {/* Tabel Barang */}
-      <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-xs">
+      <div className="card-soft rounded-2xl overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20 text-zinc-500 gap-2">
-            <Loader2 className="w-5 h-5 animate-spin text-zinc-950" />
+          <div className="flex items-center justify-center py-20 text-[#8C7059] gap-2">
+            <Loader2 className="w-5 h-5 animate-spin text-[#7A4F32]" />
             <span className="text-xs font-medium">Memuat data barang...</span>
           </div>
         ) : rows.length === 0 ? (
@@ -366,7 +431,7 @@ export default function ItemsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase tracking-wider">
+              <thead className="bg-[#FFFBF5] border-b border-[#EDE2D5] text-[#8C7059] uppercase tracking-wider">
                 <tr>
                   <th className="px-5 py-3 font-semibold w-14">Foto</th>
                   <SortHeader column="sku" label="SKU" sort={sort} onSort={handleSort} className="px-4 py-3 font-semibold" />
@@ -377,15 +442,15 @@ export default function ItemsPage() {
                   <th className="px-5 py-3 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-[#F2E9DE]">
                 {rows.map((item) => (
-                  <tr key={item.id} className="hover:bg-zinc-50/80 transition-colors">
+                  <tr key={item.id} className="hover:bg-[#FFFBF5] transition-colors">
                     <td className="px-5 py-3">
                       {item.photo_url ? (
                         <button
                           type="button"
                           onClick={() => setPreviewZoom(item)}
-                          className="w-10 h-10 rounded-lg border border-zinc-200 overflow-hidden block cursor-pointer hover:opacity-85 transition-opacity"
+                          className="w-10 h-10 rounded-xl border border-[#EDE2D5] overflow-hidden block cursor-pointer hover:opacity-85 transition-opacity"
                         >
                           <img
                             src={item.photo_url}
@@ -394,25 +459,23 @@ export default function ItemsPage() {
                           />
                         </button>
                       ) : (
-                        <div className="w-10 h-10 rounded-lg border border-zinc-200 bg-zinc-50 flex items-center justify-center text-zinc-400">
-                          <ImageIcon className="w-4 h-4" />
-                        </div>
+                        <span className="text-[#C4AE94] text-xs font-medium pl-2.5">-</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[11px] font-semibold text-zinc-700">
+                    <td className="px-4 py-3 font-mono text-[11px] font-semibold text-[#8C7059]">
                       {item.sku}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-zinc-950">{item.name}</td>
-                    <td className="px-4 py-3 text-zinc-600">{item.category?.name || '-'}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-zinc-950 tabular-nums">
+                    <td className="px-4 py-3 font-semibold text-[#4A3323]">{item.name}</td>
+                    <td className="px-4 py-3 text-[#6D5642]">{item.category?.name || '-'}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-[#4A3323] tabular-nums">
                       {formatRupiah(item.price, currency)}
                     </td>
                     <td className="px-4 py-3 text-center tabular-nums">
                       <span
                         className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           item.is_low_stock
-                            ? 'bg-zinc-950 text-white'
-                            : 'bg-zinc-100 border border-zinc-200 text-zinc-800'
+                            ? 'bg-[#FFD6E0]/80 text-[#8F3A52]'
+                            : 'bg-[#FFE7B3]/65 text-[#6D472A]'
                         }`}
                       >
                         {formatNumber(item.stock)}
@@ -423,7 +486,7 @@ export default function ItemsPage() {
                         <button
                           type="button"
                           onClick={() => openDetail(item)}
-                          className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 cursor-pointer"
+                          className="p-1.5 rounded-xl border border-[#E8DDD0] text-[#7A5E46] hover:text-[#4A3323] hover:bg-[#FFE7B3]/40 transition-colors cursor-pointer"
                           title="Detail & Riwayat"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -433,7 +496,7 @@ export default function ItemsPage() {
                             <button
                               type="button"
                               onClick={() => openEdit(item)}
-                              className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 cursor-pointer"
+                              className="p-1.5 rounded-xl border border-[#E8DDD0] text-[#7A5E46] hover:text-[#4A3323] hover:bg-[#FFE7B3]/40 transition-colors cursor-pointer"
                               title="Edit"
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -441,7 +504,7 @@ export default function ItemsPage() {
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(item)}
-                              className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 cursor-pointer"
+                              className="p-1.5 rounded-xl border border-[#E8DDD0] text-[#7A5E46] hover:text-[#8F3A52] hover:bg-[#FFD6E0]/50 hover:border-[#F4A8BC] transition-colors cursor-pointer"
                               title="Hapus"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -572,11 +635,11 @@ export default function ItemsPage() {
 
           <Field label="Foto Barang (Maks. 2MB)" name="photo" errors={errors}>
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-16 h-16 rounded-2xl border border-[#EDE2D5] bg-[#FFFBF5] flex items-center justify-center overflow-hidden shrink-0">
                 {displayedPhoto ? (
                   <img src={displayedPhoto} alt="Preview" className="w-full h-full object-cover" />
                 ) : (
-                  <ImageIcon className="w-5 h-5 text-zinc-400" />
+                  <ImageIcon className="w-5 h-5 text-[#C4AE94]" />
                 )}
               </div>
               <div className="flex-1 space-y-2">
@@ -587,16 +650,16 @@ export default function ItemsPage() {
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={handleChange}
-                  className="block w-full text-xs text-zinc-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-zinc-200 file:text-xs file:font-semibold file:bg-zinc-50 file:text-zinc-900 hover:file:bg-zinc-100 cursor-pointer"
+                  className="block w-full text-xs text-[#6D5642] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border file:border-[#E8DDD0] file:text-xs file:font-semibold file:bg-[#FFFBF5] file:text-[#5C3A23] hover:file:bg-[#FFE7B3]/40 cursor-pointer"
                 />
                 {editing && editing.photo_url && !form.photo && (
-                  <label className="inline-flex items-center gap-2 text-xs text-zinc-600 cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#6D5642] cursor-pointer">
                     <input
                       type="checkbox"
                       name="remove_photo"
                       checked={form.remove_photo}
                       onChange={handleChange}
-                      className="rounded border-zinc-300"
+                      className="rounded border-[#E8DDD0]"
                     />
                     Hapus foto yang tersimpan
                   </label>
@@ -613,7 +676,7 @@ export default function ItemsPage() {
               value={form.description}
               onChange={handleChange}
               placeholder="Catatan spesifikasi barang (opsional)"
-              className="w-full p-3 rounded-lg border border-zinc-200 text-sm focus:outline-none focus:border-zinc-900"
+              className="w-full p-3 rounded-xl border border-[#E8DDD0] bg-[#FFFBF5] text-sm text-[#4A3323] placeholder:text-[#A48B73] focus:outline-none focus:border-[#7A4F32] focus:ring-2 focus:ring-[#FFE7B3]/60"
             />
           </Field>
 
@@ -621,14 +684,14 @@ export default function ItemsPage() {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-lg text-xs font-semibold border border-zinc-200 text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold border border-[#E8DDD0] bg-[#FFFBF5] text-[#5C3A23] hover:bg-[#F5EDE4] cursor-pointer transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-950 text-white hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#7A4F32] text-white hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] cursor-pointer disabled:opacity-50 transition-all"
             >
               {saving ? 'Menyimpan...' : 'Simpan Barang'}
             </button>
@@ -647,51 +710,49 @@ export default function ItemsPage() {
         {detailItem && (
           <div className="space-y-5">
             <div className="flex items-start gap-4">
-              <div className="w-20 h-20 rounded-xl border border-zinc-200 bg-zinc-50 flex items-center justify-center overflow-hidden shrink-0">
-                {detailItem.photo_url ? (
+              {detailItem.photo_url && (
+                <div className="w-20 h-20 rounded-2xl border border-[#EDE2D5] bg-[#FFFBF5] flex items-center justify-center overflow-hidden shrink-0">
                   <img
                     src={detailItem.photo_url}
                     alt={detailItem.name}
                     className="w-full h-full object-cover"
                   />
-                ) : (
-                  <ImageIcon className="w-6 h-6 text-zinc-400" />
-                )}
-              </div>
+                </div>
+              )}
               <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs flex-1">
                 <div>
-                  <span className="text-zinc-500 block">Kategori</span>
-                  <span className="font-semibold text-zinc-950">
+                  <span className="text-[#9A7E66] block">Kategori</span>
+                  <span className="font-semibold text-[#4A3323]">
                     {detailItem.category?.name || '-'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500 block">Harga</span>
-                  <span className="font-semibold text-zinc-950 tabular-nums">
+                  <span className="text-[#9A7E66] block">Harga</span>
+                  <span className="font-semibold text-[#4A3323] tabular-nums">
                     {formatRupiah(detailItem.price, currency)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500 block">Stok Tersedia</span>
-                  <span className="font-semibold text-zinc-950 tabular-nums">
+                  <span className="text-[#9A7E66] block">Stok Tersedia</span>
+                  <span className="font-semibold text-[#4A3323] tabular-nums">
                     {detailItem.stock} unit (min {detailItem.min_stock})
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500 block">Deskripsi</span>
-                  <span className="text-zinc-700">{detailItem.description || '-'}</span>
+                  <span className="text-[#9A7E66] block">Deskripsi</span>
+                  <span className="text-[#6D5642]">{detailItem.description || '-'}</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2.5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#8C7059] mb-2.5">
                 Riwayat Mutasi Terakhir
               </h4>
               {detailItem.mutations?.length ? (
-                <div className="border border-zinc-200 rounded-xl overflow-hidden">
+                <div className="border border-[#EDE2D5] rounded-2xl overflow-hidden">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500">
+                    <thead className="bg-[#FFFBF5] border-b border-[#EDE2D5] text-[#8C7059]">
                       <tr>
                         <th className="px-3.5 py-2 font-semibold">Tanggal</th>
                         <th className="px-3.5 py-2 font-semibold">Jenis</th>
@@ -699,26 +760,26 @@ export default function ItemsPage() {
                         <th className="px-3.5 py-2 font-semibold">Catatan</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-100">
+                    <tbody className="divide-y divide-[#F2E9DE]">
                       {detailItem.mutations.map((m) => (
                         <tr key={m.id}>
-                          <td className="px-3.5 py-2 text-zinc-500 tabular-nums">
+                          <td className="px-3.5 py-2 text-[#8C7059] tabular-nums">
                             {formatDateTime(m.created_at)}
                           </td>
-                          <td className="px-3.5 py-2 font-semibold">
+                          <td className="px-3.5 py-2 font-semibold text-[#4A3323]">
                             {m.type === 'in' ? 'Masuk' : 'Keluar'}
                           </td>
-                          <td className="px-3.5 py-2 text-right font-semibold tabular-nums">
+                          <td className="px-3.5 py-2 text-right font-semibold text-[#4A3323] tabular-nums">
                             {m.type === 'in' ? `+${m.quantity}` : `-${m.quantity}`}
                           </td>
-                          <td className="px-3.5 py-2 text-zinc-600">{m.notes || '-'}</td>
+                          <td className="px-3.5 py-2 text-[#6D5642]">{m.notes || '-'}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
               ) : (
-                <p className="text-xs text-zinc-500">Belum ada riwayat mutasi untuk barang ini.</p>
+                <p className="text-xs text-[#8C7059]">Belum ada riwayat mutasi untuk barang ini.</p>
               )}
             </div>
           </div>
@@ -737,7 +798,7 @@ export default function ItemsPage() {
           <img
             src={previewZoom.photo_url}
             alt={previewZoom.name}
-            className="w-full rounded-xl border border-zinc-200 object-contain max-h-[60vh]"
+            className="w-full rounded-2xl border border-[#EDE2D5] object-contain max-h-[60vh]"
           />
         )}
       </Modal>
@@ -756,20 +817,20 @@ export default function ItemsPage() {
             accept=".csv,text/csv"
             required
             onChange={(e) => setCsvFile(e.target.files?.[0] ?? null)}
-            className="block w-full text-xs text-zinc-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border file:border-zinc-200 file:text-xs file:font-semibold file:bg-zinc-50 file:text-zinc-900 cursor-pointer"
+            className="block w-full text-xs text-[#6D5642] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border file:border-[#E8DDD0] file:text-xs file:font-semibold file:bg-[#FFFBF5] file:text-[#5C3A23] hover:file:bg-[#FFE7B3]/40 cursor-pointer"
           />
           <div className="flex justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setImportOpen(false)}
-              className="px-4 py-2 rounded-lg text-xs font-semibold border border-zinc-200 text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold border border-[#E8DDD0] bg-[#FFFBF5] text-[#5C3A23] hover:bg-[#F5EDE4] cursor-pointer transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={!csvFile || importing}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-950 text-white hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#7A4F32] text-white hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] cursor-pointer disabled:opacity-50 transition-all"
             >
               {importing ? 'Mengimpor...' : 'Unggah & Import'}
             </button>

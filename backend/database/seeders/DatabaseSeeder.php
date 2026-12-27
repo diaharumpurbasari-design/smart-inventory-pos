@@ -26,20 +26,20 @@ class DatabaseSeeder extends Seeder
         $kasirRole = Role::firstOrCreate(['name' => 'Kasir']);
 
         $superAdmin = User::updateOrCreate(
-            ['email' => 'admin@tes.com'],
-            ['name' => 'Admin Tes', 'password' => 'password123']
+            ['email' => 'superadmin@tes.com'],
+            ['name' => 'Dia Harum', 'password' => 'password123']
         );
         $superAdmin->syncRoles([$superAdminRole]);
 
         $admin = User::updateOrCreate(
-            ['email' => 'siti@tes.com'],
-            ['name' => 'Siti Admin', 'password' => 'password123']
+            ['email' => 'admin@tes.com'],
+            ['name' => 'Ghina Alyana', 'password' => 'password123']
         );
         $admin->syncRoles([$adminRole]);
 
         $kasir = User::updateOrCreate(
             ['email' => 'kasir@tes.com'],
-            ['name' => 'Budi Kasir', 'password' => 'password123']
+            ['name' => 'Najla Amalia', 'password' => 'password123']
         );
         $kasir->syncRoles([$kasirRole]);
 

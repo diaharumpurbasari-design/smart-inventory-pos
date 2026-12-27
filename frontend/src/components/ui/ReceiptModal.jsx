@@ -28,43 +28,47 @@ export default function ReceiptModal({ open, onClose, transaction, settings }) {
     >
       <div
         id="print-area"
-        className="border border-zinc-200 rounded-xl p-5 bg-white text-zinc-950 space-y-4"
+        className="rounded-2xl border border-[#EDE2D5] bg-[#FFFDF9] p-5 text-[#4A3323] space-y-4"
       >
-        <div className="text-center border-b border-dashed border-zinc-300 pb-4">
-          <h4 className="text-base font-bold uppercase tracking-wide">
+        <div className="text-center pb-4 border-b border-dashed border-[#DCCAB5]">
+          <p className="text-base font-bold uppercase tracking-wide font-['Fredoka'] text-[#4A3323]">
             {settings?.app_name || 'SMART INVENTORY'}
-          </h4>
+          </p>
           {settings?.address && (
-            <p className="text-[11px] text-zinc-500 mt-0.5">{settings.address}</p>
+            <p className="text-[11px] text-[#8C7059] mt-0.5">{settings.address}</p>
           )}
           {settings?.phone && (
-            <p className="text-[11px] text-zinc-500">Telp: {settings.phone}</p>
+            <p className="text-[11px] text-[#8C7059]">Telp: {settings.phone}</p>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-y-1 text-xs text-zinc-600 border-b border-dashed border-zinc-300 pb-3 tabular-nums">
+        <div className="grid grid-cols-2 gap-y-1.5 text-xs text-[#8C7059] pb-3.5 border-b border-dashed border-[#DCCAB5] tabular-nums">
           <span>No. Invoice</span>
-          <span className="text-right font-semibold text-zinc-950">
+          <span className="text-right font-bold text-[#4A3323]">
             {transaction.invoice_number}
           </span>
           <span>Tanggal</span>
-          <span className="text-right">{formatDateTime(transaction.created_at)}</span>
+          <span className="text-right font-medium text-[#6E4C36]">
+            {formatDateTime(transaction.created_at)}
+          </span>
           <span>Kasir</span>
-          <span className="text-right">{transaction.user?.name || '-'}</span>
+          <span className="text-right font-medium text-[#6E4C36]">
+            {transaction.user?.name || '-'}
+          </span>
         </div>
 
-        <div className="space-y-2 border-b border-dashed border-zinc-300 pb-3">
+        <div className="space-y-2.5 pb-3.5 border-b border-dashed border-[#DCCAB5]">
           {details.map((d) => (
             <div key={d.id} className="flex items-start justify-between gap-2 text-xs">
               <div className="min-w-0">
-                <p className="font-medium text-zinc-950 truncate">
+                <p className="font-bold text-[#4A3323] truncate">
                   {d.item?.name || 'Barang'}
                 </p>
-                <p className="text-[11px] text-zinc-500 tabular-nums">
+                <p className="text-[11px] text-[#9A7E66] tabular-nums">
                   {d.quantity} x {formatRupiah(d.price, currency)}
                 </p>
               </div>
-              <span className="font-semibold text-zinc-950 tabular-nums shrink-0">
+              <span className="font-bold text-[#4A3323] tabular-nums shrink-0">
                 {formatRupiah(d.subtotal, currency)}
               </span>
             </div>
@@ -72,32 +76,34 @@ export default function ReceiptModal({ open, onClose, transaction, settings }) {
         </div>
 
         <div className="space-y-1.5 text-xs tabular-nums">
-          <div className="flex justify-between text-zinc-600">
+          <div className="flex justify-between text-[#8C7059]">
             <span>Subtotal</span>
-            <span>{formatRupiah(subtotal, currency)}</span>
+            <span className="font-semibold text-[#6E4C36]">{formatRupiah(subtotal, currency)}</span>
           </div>
           {tax > 0 && (
-            <div className="flex justify-between text-zinc-600">
+            <div className="flex justify-between text-[#8C7059]">
               <span>Pajak</span>
-              <span>{formatRupiah(tax, currency)}</span>
+              <span className="font-semibold text-[#6E4C36]">{formatRupiah(tax, currency)}</span>
             </div>
           )}
-          <div className="flex justify-between text-sm font-bold text-zinc-950 pt-1 border-t border-zinc-200">
+          <div className="flex justify-between text-sm font-bold text-[#4A3323] pt-2 border-t border-[#EDE2D5]">
             <span>Total</span>
             <span>{formatRupiah(transaction.total_amount, currency)}</span>
           </div>
-          <div className="flex justify-between text-zinc-600">
-            <span>Tunai / Bayar</span>
-            <span>{formatRupiah(transaction.pay_amount, currency)}</span>
+          <div className="flex justify-between text-[#8C7059]">
+            <span>Nominal Bayar</span>
+            <span className="font-semibold text-[#6E4C36]">
+              {formatRupiah(transaction.pay_amount, currency)}
+            </span>
           </div>
-          <div className="flex justify-between font-semibold text-zinc-950">
+          <div className="flex justify-between font-bold text-[#7A4F32] bg-[#FFF3DF] px-3 py-2 rounded-xl mt-2">
             <span>Kembalian</span>
             <span>{formatRupiah(transaction.change_amount, currency)}</span>
           </div>
         </div>
 
         {settings?.receipt_footer && (
-          <p className="text-center text-[11px] text-zinc-500 pt-3 border-t border-dashed border-zinc-300">
+          <p className="text-center text-[11px] font-medium text-[#9A7E66] pt-3 border-t border-dashed border-[#DCCAB5]">
             {settings.receipt_footer}
           </p>
         )}
@@ -107,14 +113,14 @@ export default function ReceiptModal({ open, onClose, transaction, settings }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 rounded-lg text-sm font-medium border border-zinc-200 text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
+          className="px-4 py-2 rounded-xl text-xs font-bold border border-[#E8DDD0] text-[#735641] hover:bg-[#FFF3DF] transition-colors cursor-pointer"
         >
           Tutup
         </button>
         <button
           type="button"
           onClick={handlePrint}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-zinc-950 text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#7A4F32] text-[#FFFBF5] hover:bg-[#5C3A23] shadow-xs transition-colors cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           Cetak Struk

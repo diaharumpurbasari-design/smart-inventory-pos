@@ -1,17 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowLeftRight,
   BarChart3,
-  Box,
-  ChevronDown,
+  ChevronUp,
   FileText,
   LayoutDashboard,
   LogOut,
   Menu,
   Package,
   Settings,
-  ShoppingCart,
+  ShoppingBag,
+  Store,
   Tags,
   User as UserIcon,
   Users,
@@ -38,8 +38,19 @@ export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const menuRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
@@ -72,7 +83,7 @@ export default function AppLayout() {
       {
         title: 'Transaksi',
         items: [
-          { to: '/pos', label: 'Kasir POS', icon: ShoppingCart },
+          { to: '/pos', label: 'Kasir POS', icon: ShoppingBag },
           ...(canManageInventory
             ? [{ to: '/reports', label: 'Laporan Penjualan', icon: BarChart3 }]
             : []),
@@ -105,32 +116,38 @@ export default function AppLayout() {
   };
 
   const initial = user?.name?.charAt(0)?.toUpperCase() || 'U';
+  const roleTextClass =
+    user?.role === 'Super Admin'
+      ? 'text-[#B85673]'
+      : user?.role === 'Admin'
+      ? 'text-[#4A7BA8]'
+      : 'text-[#4E8460]';
 
   return (
-    <div className="min-h-screen bg-[#F7F7F7] text-zinc-950 flex">
+    <div className="min-h-screen bg-[#FAF6F0] text-[#4A3323] flex">
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 bg-zinc-950/40 z-30 lg:hidden"
+          className="fixed inset-0 bg-[#4A3323]/30 backdrop-blur-[1px] z-30 lg:hidden animate-backdrop-in"
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar bersih tanpa duplikasi menu profil */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-zinc-200 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#FFFDF9] border-r border-[#EDE2D5] flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 border-b border-zinc-200 flex items-center justify-between shrink-0">
-          <Link to="/" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-zinc-950 text-white flex items-center justify-center shrink-0">
-              <Box className="w-4 h-4" />
+        <div className="h-[72px] px-5 border-b border-[#EDE2D5] flex items-center justify-between shrink-0">
+          <Link to="/" className="flex items-center gap-3 min-w-0 group">
+            <div className="w-9 h-9 rounded-xl bg-[#7A5642] text-[#FFFBF5] flex items-center justify-center shrink-0 shadow-[0_5px_14px_-4px_rgba(122,86,66,0.45)] group-hover:scale-105 transition-transform">
+              <Store className="w-[18px] h-[18px]" />
             </div>
-            <div className="min-w-0">
-              <p className="text-sm font-bold tracking-tight text-zinc-950 truncate">
-                {storeSettings?.app_name || 'SMART INVENTORY'}
+            <div className="min-w-0 flex flex-col justify-center">
+              <p className="text-[13px] font-bold leading-none tracking-tight text-[#4A3323] truncate font-['Fredoka']">
+                {storeSettings?.app_name || 'Smart Inventory'}
               </p>
-              <p className="text-[10px] font-medium text-zinc-500 uppercase tracking-wider">
+              <p className="text-[10px] font-bold leading-none text-[#A48A72] uppercase tracking-[0.08em] mt-1">
                 Inventory & POS
               </p>
             </div>
@@ -138,20 +155,20 @@ export default function AppLayout() {
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 cursor-pointer"
+            className="lg:hidden p-1.5 rounded-xl text-[#8C7059] hover:bg-[#F5EDE4] cursor-pointer"
             aria-label="Tutup menu"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6">
           {navGroups.map((group) => (
             <div key={group.title}>
-              <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
+              <p className="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-widest text-[#B59C84]">
                 {group.title}
               </p>
-              <ul className="space-y-0.5">
+              <ul className="space-y-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -160,10 +177,10 @@ export default function AppLayout() {
                         to={item.to}
                         end={item.end}
                         className={({ isActive }) =>
-                          `flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150 ${
+                          `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-bold transition-all duration-200 ${
                             isActive
-                              ? 'bg-zinc-950 text-white shadow-xs'
-                              : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
+                              ? 'bg-[#7A5642] text-[#FFFBF5] shadow-[0_6px_16px_-6px_rgba(122,86,66,0.45)]'
+                              : 'text-[#735641] hover:text-[#4A3323] hover:bg-[#F5EDE4]/70'
                           }`
                         }
                       >
@@ -178,103 +195,84 @@ export default function AppLayout() {
           ))}
         </nav>
 
-        <div className="p-3 border-t border-zinc-200 shrink-0">
-          <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200">
-            <div className="w-8 h-8 rounded-lg bg-zinc-950 text-white text-xs font-bold flex items-center justify-center shrink-0">
-              {initial}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-zinc-950 truncate">{user?.name}</p>
-              <p className="text-[11px] text-zinc-500 truncate">{user?.role}</p>
-            </div>
+        <div className="px-4 py-4 border-t border-[#EDE2D5] shrink-0 space-y-2.5">
+          {/* Profil akun & dropdown menu di kiri bawah */}
+          <div className="relative" ref={menuRef}>
+            {menuOpen && (
+              <div className="absolute bottom-full left-0 right-0 mb-2 bg-white border border-[#EDE2D5] rounded-2xl shadow-[0_14px_34px_-8px_rgba(122,86,66,0.2)] py-1.5 z-50 animate-modal-in">
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-[#6E4C36] hover:bg-[#FFF2CC]/50 transition-colors"
+                >
+                  <UserIcon className="w-3.5 h-3.5" />
+                  Profil Saya
+                </Link>
+                <div className="my-1 border-t border-[#F2E9DE]" />
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-[#9E4A65] hover:bg-[#FDE4EC]/60 text-left cursor-pointer transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  Keluar
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
-              onClick={handleLogout}
-              title="Keluar"
-              className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-950 hover:bg-zinc-200/70 transition-colors cursor-pointer"
-              aria-label="Keluar"
+              onClick={() => setMenuOpen((v) => !v)}
+              className="w-full rounded-2xl border border-[#E8DDD0] bg-[#FFFBF5] hover:bg-white px-3 py-2.5 flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer"
             >
-              <LogOut className="w-4 h-4" />
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-full bg-[#7A5642] text-[#FFFBF5] text-xs font-bold flex items-center justify-center shrink-0">
+                  {initial}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[13px] font-bold text-[#4A3323] truncate leading-tight">
+                    {user?.name}
+                  </p>
+                  <p className={`text-[11px] font-bold leading-tight mt-0.5 ${roleTextClass}`}>
+                    {user?.role}
+                  </p>
+                </div>
+              </div>
+              <ChevronUp
+                className={`w-4 h-4 text-[#A48A72] shrink-0 transition-transform duration-200 ${
+                  menuOpen ? 'rotate-180' : ''
+                }`}
+              />
             </button>
+          </div>
+
+          {/* Jam real-time */}
+          <div className="rounded-xl bg-[#FFF2CC]/65 border border-[#F5DCA3] px-3.5 py-2 flex items-center justify-center text-[11px] text-[#7A5934] font-bold tabular-nums">
+            <span>{formatRealtimeClock(now)}</span>
           </div>
         </div>
       </aside>
 
-      {/* Main Content */}
+      {/* Konten Utama */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur-sm border-b border-zinc-200 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-[72px] bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#EDE2D5] px-4 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-lg text-zinc-600 hover:bg-zinc-100 cursor-pointer"
+              className="lg:hidden p-2 -ml-2 rounded-xl text-[#735641] hover:bg-[#F5EDE4] cursor-pointer"
               aria-label="Buka menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-500">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#A48A72]">
                 <span>{currentMeta.section}</span>
                 <span>/</span>
-                <span className="text-zinc-900 font-medium">{currentMeta.title}</span>
+                <span className="text-[#7A5642]">{currentMeta.title}</span>
               </div>
-              <h1 className="text-base sm:text-lg font-semibold text-zinc-950 truncate">
+              <h1 className="text-lg sm:text-xl font-bold text-[#4A3323] truncate leading-tight">
                 {currentMeta.title}
               </h1>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <div className="hidden md:inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-zinc-50 border border-zinc-200 text-xs font-medium text-zinc-700 tabular-nums">
-              <span className="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-pulse" />
-              <span>{formatRealtimeClock(now)}</span>
-            </div>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-2 h-9 px-2.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-800 transition-colors cursor-pointer"
-              >
-                <span className="w-6 h-6 rounded-md bg-zinc-950 text-white text-[11px] font-bold flex items-center justify-center">
-                  {initial}
-                </span>
-                <span className="hidden sm:inline max-w-[120px] truncate">{user?.name}</span>
-                <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-zinc-100 text-[10px] font-semibold text-zinc-700">
-                  {user?.role}
-                </span>
-                <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
-              </button>
-
-              {menuOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white border border-zinc-200 rounded-xl shadow-lg py-1.5 z-30 animate-modal-in">
-                  <Link
-                    to="/profile"
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
-                  >
-                    <UserIcon className="w-3.5 h-3.5" />
-                    Profil Saya
-                  </Link>
-                  {isSuperAdmin && (
-                    <Link
-                      to="/settings"
-                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
-                    >
-                      <Settings className="w-3.5 h-3.5" />
-                      Pengaturan Sistem
-                    </Link>
-                  )}
-                  <div className="my-1 border-t border-zinc-100" />
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-zinc-900 hover:bg-zinc-100 text-left cursor-pointer"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    Keluar
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         </header>

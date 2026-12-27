@@ -32,32 +32,32 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="fixed top-4 right-4 z-50 flex flex-col gap-2 w-full max-w-sm pointer-events-none px-4 sm:px-0">
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 w-full max-w-sm pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => {
           const isError = t.type === 'error';
           return (
             <div
               key={t.id}
               role="alert"
-              className={`pointer-events-auto animate-toast-in flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg text-sm ${
+              className={`pointer-events-auto animate-toast-in flex items-start gap-3 px-4 py-3 rounded-2xl border shadow-[0_12px_28px_-6px_rgba(141,94,60,0.2)] text-sm ${
                 isError
-                  ? 'bg-white border-zinc-900 text-zinc-950'
-                  : 'bg-zinc-950 border-zinc-800 text-white'
+                  ? 'bg-[#FFF0F4] border-[#F4A8BC] text-[#7A3348]'
+                  : 'bg-[#7A4F32] border-[#6A4329] text-[#FFFBF5]'
               }`}
             >
               {isError ? (
-                <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-zinc-950" />
+                <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-[#C85A79]" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-white" />
+                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#FFE7B3]" />
               )}
-              <span className="flex-1 font-medium leading-snug">{t.message}</span>
+              <span className="flex-1 font-semibold leading-snug">{t.message}</span>
               <button
                 type="button"
                 onClick={() => remove(t.id)}
-                className={`p-0.5 rounded transition-colors cursor-pointer ${
+                className={`p-0.5 rounded-lg transition-colors cursor-pointer ${
                   isError
-                    ? 'text-zinc-400 hover:text-zinc-950'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'text-[#C85A79] hover:bg-[#FFD6E0]'
+                    : 'text-[#EAD3BF] hover:text-white'
                 }`}
                 aria-label="Tutup notifikasi"
               >

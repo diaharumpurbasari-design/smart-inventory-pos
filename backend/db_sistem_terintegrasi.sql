@@ -16,14 +16,6 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Current Database: `db_sistem_terintegrasi`
---
-
-CREATE DATABASE /*!32312 IF NOT EXISTS*/ `db_sistem_terintegrasi` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */;
-
-USE `db_sistem_terintegrasi`;
-
---
 -- Table structure for table `activity_logs`
 --
 
@@ -44,7 +36,7 @@ CREATE TABLE `activity_logs` (
   PRIMARY KEY (`id`),
   KEY `activity_logs_user_id_foreign` (`user_id`),
   CONSTRAINT `activity_logs_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -53,7 +45,7 @@ CREATE TABLE `activity_logs` (
 
 LOCK TABLES `activity_logs` WRITE;
 /*!40000 ALTER TABLE `activity_logs` DISABLE KEYS */;
-INSERT INTO `activity_logs` VALUES (1,1,'SYS-INIT','Buat','Sistem','Inisialisasi Data Awal','Menyiapkan data master, role, barang, mutasi, dan transaksi contoh.','127.0.0.1','2026-12-18 15:54:09','2026-12-18 15:54:09');
+INSERT INTO `activity_logs` VALUES (1,1,'SYS-INIT','Buat','Sistem','Inisialisasi Data Awal','Menyiapkan data master, role, barang, mutasi, dan transaksi contoh.','127.0.0.1','2026-12-18 15:54:09','2026-12-18 15:54:09'),(2,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-18 16:27:35','2026-12-18 16:27:35'),(3,1,'INV-20261218233239-796','Buat','Faktur Penjualan','Buat Faktur Penjualan','Memproses transaksi INV-20261218233239-796 senilai Rp 45.500','127.0.0.1','2026-12-18 16:32:39','2026-12-18 16:32:39'),(4,1,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Admin Tes keluar dari sistem','127.0.0.1','2026-12-18 16:33:48','2026-12-18 16:33:48'),(5,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-26 06:48:27','2026-12-26 06:48:27'),(6,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-26 06:52:28','2026-12-26 06:52:28'),(7,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-26 07:08:58','2026-12-26 07:08:58'),(8,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-26 07:24:57','2026-12-26 07:24:57'),(9,1,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Admin Tes keluar dari sistem','127.0.0.1','2026-12-26 07:31:14','2026-12-26 07:31:14'),(10,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-26 07:50:21','2026-12-26 07:50:21'),(11,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Admin Tes masuk ke sistem','127.0.0.1','2026-12-26 07:51:22','2026-12-26 07:51:22'),(12,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Dia Harum masuk ke sistem','127.0.0.1','2026-12-26 08:04:56','2026-12-26 08:04:56'),(13,1,'INV-20261226151013-678','Buat','Faktur Penjualan','Buat Faktur Penjualan','Memproses transaksi INV-20261226151013-678 senilai Rp 45.500','127.0.0.1','2026-12-26 08:10:13','2026-12-26 08:10:13'),(14,1,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Dia Harum keluar dari sistem','127.0.0.1','2026-12-26 08:10:53','2026-12-26 08:10:53'),(15,3,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Najla Amalia masuk ke sistem','127.0.0.1','2026-12-26 08:13:17','2026-12-26 08:13:17'),(16,3,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Najla Amalia keluar dari sistem','127.0.0.1','2026-12-26 08:14:27','2026-12-26 08:14:27'),(17,2,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Ghina Alyana masuk ke sistem','127.0.0.1','2026-12-26 08:14:29','2026-12-26 08:14:29'),(18,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Dia Harum masuk ke sistem','127.0.0.1','2026-12-26 08:15:33','2026-12-26 08:15:33'),(19,2,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Ghina Alyana keluar dari sistem','127.0.0.1','2026-12-26 08:20:54','2026-12-26 08:20:54'),(20,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Dia Harum masuk ke sistem','127.0.0.1','2026-12-26 08:20:57','2026-12-26 08:20:57'),(21,1,'EXP-ITEM','Ekspor','Daftar Barang','Ekspor Daftar Barang','Mengekspor data barang ke CSV','127.0.0.1','2026-12-26 08:22:52','2026-12-26 08:22:52'),(22,1,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Dia Harum keluar dari sistem','127.0.0.1','2026-12-26 08:23:01','2026-12-26 08:23:01'),(23,2,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Ghina Alyana masuk ke sistem','127.0.0.1','2026-12-26 08:23:04','2026-12-26 08:23:04'),(24,2,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Ghina Alyana keluar dari sistem','127.0.0.1','2026-12-26 08:23:22','2026-12-26 08:23:22'),(25,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Dia Harum masuk ke sistem','127.0.0.1','2026-12-26 08:23:26','2026-12-26 08:23:26'),(26,1,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Dia Harum keluar dari sistem','127.0.0.1','2026-12-26 08:29:33','2026-12-26 08:29:33'),(27,1,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Dia Harum masuk ke sistem','127.0.0.1','2026-12-26 08:29:36','2026-12-26 08:29:36'),(28,1,'AUTH-OUT','Logout','Autentikasi','Logout Autentikasi','User Dia Harum keluar dari sistem','127.0.0.1','2026-12-26 08:33:28','2026-12-26 08:33:28'),(29,3,'AUTH-IN','Login','Autentikasi','Login Autentikasi','User Najla Amalia masuk ke sistem','127.0.0.1','2026-12-26 08:40:58','2026-12-26 08:40:58');
 /*!40000 ALTER TABLE `activity_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -195,7 +187,7 @@ CREATE TABLE `items` (
 
 LOCK TABLES `items` WRITE;
 /*!40000 ALTER TABLE `items` DISABLE KEYS */;
-INSERT INTO `items` VALUES (1,1,'ATK-001','Pensil 2B Faber-Castell',NULL,NULL,18,5,2500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(2,1,'ATK-002','Pulpen Hitam Snowman',NULL,NULL,24,6,3000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(3,1,'ATK-003','Penghapus Joyko Kecil',NULL,NULL,4,5,1000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(4,1,'ATK-004','Rautan Pensil Bulat',NULL,NULL,12,5,1500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(5,1,'ATK-005','Penggaris Besi 15cm',NULL,NULL,3,5,2000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(6,2,'ATK-006','Buku Tulis SiDu 38 Lembar',NULL,NULL,32,8,3500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(7,2,'ATK-007','Buku Gambar A4',NULL,NULL,5,5,4500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(8,2,'ATK-008','Sampul Buku Coklat',NULL,NULL,15,5,1000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(9,2,'ATK-009','Sampul Plastik Bening',NULL,NULL,20,5,1000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(10,2,'ATK-010','Kertas Lipat Origami',NULL,NULL,4,5,3000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(11,1,'ATK-011','Correction Tape (Tipe-X)',NULL,NULL,3,5,5000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(12,1,'ATK-012','Spidol Hitam Boardmarker',NULL,NULL,11,5,6500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(13,4,'ATK-013','Lem Kertas Stick',NULL,NULL,2,5,3500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(14,4,'ATK-014','Gunting Kertas Mini',NULL,NULL,9,5,4500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(15,4,'ATK-015','Map Plastik L',NULL,NULL,25,5,1500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(16,3,'ATK-016','Pensil Warna 12 Kayu',NULL,NULL,6,4,12500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(17,3,'ATK-017','Krayon Hexagonal 12 Warna',NULL,NULL,3,4,14000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(18,3,'ATK-018','Busur Derajat Plastik',NULL,NULL,14,5,2500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(19,3,'ATK-019','Jangka Matematika',NULL,NULL,7,4,8500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(20,1,'ATK-020','Stabilo Kuning',NULL,NULL,10,5,4000,'2026-12-18 15:54:08','2026-12-18 15:54:08');
+INSERT INTO `items` VALUES (1,1,'ATK-001','Pensil 2B Faber-Castell',NULL,NULL,18,5,2500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(2,1,'ATK-002','Pulpen Hitam Snowman',NULL,NULL,24,6,3000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(3,1,'ATK-003','Penghapus Joyko Kecil',NULL,NULL,4,5,1000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(4,1,'ATK-004','Rautan Pensil Bulat',NULL,NULL,12,5,1500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(5,1,'ATK-005','Penggaris Besi 15cm',NULL,NULL,3,5,2000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(6,2,'ATK-006','Buku Tulis SiDu 38 Lembar',NULL,NULL,30,8,3500,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(7,2,'ATK-007','Buku Gambar A4',NULL,NULL,3,5,4500,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(8,2,'ATK-008','Sampul Buku Coklat',NULL,NULL,15,5,1000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(9,2,'ATK-009','Sampul Plastik Bening',NULL,NULL,20,5,1000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(10,2,'ATK-010','Kertas Lipat Origami',NULL,NULL,2,5,3000,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(11,1,'ATK-011','Correction Tape (Tipe-X)',NULL,NULL,1,5,5000,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(12,1,'ATK-012','Spidol Hitam Boardmarker',NULL,NULL,11,5,6500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(13,4,'ATK-013','Lem Kertas Stick',NULL,NULL,2,5,3500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(14,4,'ATK-014','Gunting Kertas Mini',NULL,NULL,7,5,4500,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(15,4,'ATK-015','Map Plastik L',NULL,NULL,25,5,1500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(16,3,'ATK-016','Pensil Warna 12 Kayu',NULL,NULL,6,4,12500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(17,3,'ATK-017','Krayon Hexagonal 12 Warna',NULL,NULL,1,4,14000,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(18,3,'ATK-018','Busur Derajat Plastik',NULL,NULL,12,5,2500,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(19,3,'ATK-019','Jangka Matematika',NULL,NULL,5,4,8500,'2026-12-18 15:54:08','2026-12-26 08:10:13'),(20,1,'ATK-020','Stabilo Kuning',NULL,NULL,10,5,4000,'2026-12-18 15:54:08','2026-12-18 15:54:08');
 /*!40000 ALTER TABLE `items` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -557,7 +549,7 @@ CREATE TABLE `transaction_details` (
   KEY `transaction_details_item_id_foreign` (`item_id`),
   CONSTRAINT `transaction_details_item_id_foreign` FOREIGN KEY (`item_id`) REFERENCES `items` (`id`) ON DELETE CASCADE,
   CONSTRAINT `transaction_details_transaction_id_foreign` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -566,7 +558,7 @@ CREATE TABLE `transaction_details` (
 
 LOCK TABLES `transaction_details` WRITE;
 /*!40000 ALTER TABLE `transaction_details` DISABLE KEYS */;
-INSERT INTO `transaction_details` VALUES (1,1,6,2,3500,7000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(2,1,1,3,2500,7500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(3,2,5,2,2000,4000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(4,2,10,3,3000,9000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(5,3,4,2,1500,3000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(6,3,9,3,1000,3000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(7,4,3,2,1000,2000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(8,4,8,3,1000,3000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(9,5,2,2,3000,6000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(10,5,7,3,4500,13500,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(11,6,1,2,2500,5000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(12,6,6,3,3500,10500,'2026-12-18 15:54:09','2026-12-18 15:54:09');
+INSERT INTO `transaction_details` VALUES (1,1,6,2,3500,7000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(2,1,1,3,2500,7500,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(3,2,5,2,2000,4000,'2026-12-18 15:54:08','2026-12-18 15:54:08'),(4,2,10,3,3000,9000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(5,3,4,2,1500,3000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(6,3,9,3,1000,3000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(7,4,3,2,1000,2000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(8,4,8,3,1000,3000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(9,5,2,2,3000,6000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(10,5,7,3,4500,13500,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(11,6,1,2,2500,5000,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(12,6,6,3,3500,10500,'2026-12-18 15:54:09','2026-12-18 15:54:09'),(13,7,6,1,3500,3500,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(14,7,11,1,5000,5000,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(15,7,19,1,8500,8500,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(16,7,14,1,4500,4500,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(17,7,18,1,2500,2500,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(18,7,7,1,4500,4500,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(19,7,10,1,3000,3000,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(20,7,17,1,14000,14000,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(21,8,7,1,4500,4500,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(22,8,18,1,2500,2500,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(23,8,11,1,5000,5000,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(24,8,6,1,3500,3500,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(25,8,19,1,8500,8500,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(26,8,17,1,14000,14000,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(27,8,10,1,3000,3000,'2026-12-26 08:10:13','2026-12-26 08:10:13'),(28,8,14,1,4500,4500,'2026-12-26 08:10:13','2026-12-26 08:10:13');
 /*!40000 ALTER TABLE `transaction_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -590,7 +582,7 @@ CREATE TABLE `transactions` (
   UNIQUE KEY `transactions_invoice_number_unique` (`invoice_number`),
   KEY `transactions_user_id_foreign` (`user_id`),
   CONSTRAINT `transactions_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -599,7 +591,7 @@ CREATE TABLE `transactions` (
 
 LOCK TABLES `transactions` WRITE;
 /*!40000 ALTER TABLE `transactions` DISABLE KEYS */;
-INSERT INTO `transactions` VALUES (1,'INV-20261213-001',3,14500,20000,5500,'2026-12-13 07:30:00','2026-12-13 07:30:00'),(2,'INV-20261214-002',3,13000,20000,7000,'2026-12-14 07:30:00','2026-12-14 07:30:00'),(3,'INV-20261215-003',3,6000,10000,4000,'2026-12-15 07:30:00','2026-12-15 07:30:00'),(4,'INV-20261216-004',3,5000,10000,5000,'2026-12-16 07:30:00','2026-12-16 07:30:00'),(5,'INV-20261217-005',3,19500,20000,500,'2026-12-17 07:30:00','2026-12-17 07:30:00'),(6,'INV-20261218-006',3,15500,20000,4500,'2026-12-18 07:30:00','2026-12-18 07:30:00');
+INSERT INTO `transactions` VALUES (1,'INV-20261213-001',3,14500,20000,5500,'2026-12-13 07:30:00','2026-12-13 07:30:00'),(2,'INV-20261214-002',3,13000,20000,7000,'2026-12-14 07:30:00','2026-12-14 07:30:00'),(3,'INV-20261215-003',3,6000,10000,4000,'2026-12-15 07:30:00','2026-12-15 07:30:00'),(4,'INV-20261216-004',3,5000,10000,5000,'2026-12-16 07:30:00','2026-12-16 07:30:00'),(5,'INV-20261217-005',3,19500,20000,500,'2026-12-17 07:30:00','2026-12-17 07:30:00'),(6,'INV-20261218-006',3,15500,20000,4500,'2026-12-18 07:30:00','2026-12-18 07:30:00'),(7,'INV-20261218233239-796',1,45500,50000,4500,'2026-12-18 16:32:39','2026-12-18 16:32:39'),(8,'INV-20261226151013-678',1,45500,50000,4500,'2026-12-26 08:10:13','2026-12-26 08:10:13');
 /*!40000 ALTER TABLE `transactions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -630,7 +622,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Admin Tes','admin@tes.com',NULL,'$2y$12$OrZhYXQTT/Fa5q9E.IpqR.WVUcQwQUEsiKLjV8w2/yNxRSrv2HU5a',NULL,'2026-12-18 15:54:06','2026-12-18 15:54:06'),(2,'Siti Admin','siti@tes.com',NULL,'$2y$12$KpK5TEB1e14ZxGaP3FTCjO/YsudUT.vVypLRsz0ur.NHbBT30Rxf.',NULL,'2026-12-18 15:54:07','2026-12-18 15:54:07'),(3,'Budi Kasir','kasir@tes.com',NULL,'$2y$12$ggEMCAzBBCzUhDaD8cvn5uBVBvDaM97Hkj17wNWrZoXyKOli2Ls4S',NULL,'2026-12-18 15:54:08','2026-12-18 15:54:08');
+INSERT INTO `users` VALUES (1,'Dia Harum','superadmin@tes.com',NULL,'$2y$12$OrZhYXQTT/Fa5q9E.IpqR.WVUcQwQUEsiKLjV8w2/yNxRSrv2HU5a',NULL,'2026-12-18 15:54:06','2026-12-18 15:54:06'),(2,'Ghina Alyana','admin@tes.com',NULL,'$2y$12$KpK5TEB1e14ZxGaP3FTCjO/YsudUT.vVypLRsz0ur.NHbBT30Rxf.',NULL,'2026-12-18 15:54:07','2026-12-18 15:54:07'),(3,'Najla Amalia','kasir@tes.com',NULL,'$2y$12$ggEMCAzBBCzUhDaD8cvn5uBVBvDaM97Hkj17wNWrZoXyKOli2Ls4S',NULL,'2026-12-18 15:54:08','2026-12-18 15:54:08');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -647,4 +639,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-18 22:54:11
+-- Dump completed on 2026-12-26 15:41:18

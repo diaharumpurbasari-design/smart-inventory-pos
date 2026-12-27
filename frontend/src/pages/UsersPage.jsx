@@ -9,6 +9,11 @@ import EmptyState from '../components/ui/EmptyState';
 import Modal from '../components/ui/Modal';
 import ConfirmModal from '../components/ui/ConfirmModal';
 import Field, { inputClass } from '../components/ui/Field';
+import FilterPanel, {
+  FilterField,
+  FilterToggleButton,
+  filterControlClass,
+} from '../components/ui/FilterPanel';
 import { formatDateShort, getErrorMessage } from '../utils/formatters';
 
 const ROLES = ['Super Admin', 'Admin', 'Kasir'];
@@ -27,6 +32,9 @@ export default function UsersPage() {
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
   const [sort, setSort] = useState({ column: 'created_at', dir: 'desc' });
+  const [filterOpen, setFilterOpen] = useState(false);
+
+  const activeFilterCount = [roleFilter].filter(Boolean).length;
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -148,50 +156,96 @@ export default function UsersPage() {
 
   return (
     <div className="space-y-5 animate-page-in">
-      <div className="bg-white border border-zinc-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2.5 flex-1">
-          <div className="relative min-w-[200px] flex-1 max-w-xs">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="card-soft rounded-2xl p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="relative flex-1 min-w-[220px] max-w-md">
+            <Search className="w-4 h-4 text-[#A48B73] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari nama atau email..."
-              className="w-full h-9 pl-9 pr-3 rounded-lg border border-zinc-200 text-sm focus:outline-none focus:border-zinc-900"
+              className="w-full h-9 pl-9 pr-3 rounded-xl border border-[#E8DDD0] bg-[#FFFBF5] text-sm text-[#4A3323] placeholder:text-[#A48B73] focus:outline-none focus:border-[#7A5642] focus:ring-2 focus:ring-[#E1EEF9]"
             />
           </div>
 
-          <select
-            value={roleFilter}
-            onChange={(e) => {
-              setRoleFilter(e.target.value);
-              setPage(1);
-            }}
-            className="h-9 px-3 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700 focus:outline-none focus:border-zinc-900 cursor-pointer"
-          >
-            <option value="">Semua Role</option>
-            {ROLES.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-2">
+            <FilterToggleButton
+              open={filterOpen}
+              onToggle={() => setFilterOpen((v) => !v)}
+              activeCount={activeFilterCount}
+            />
+            <button
+              type="button"
+              onClick={openCreate}
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-[#7A5642] text-white text-xs font-semibold hover:bg-[#624637] shadow-[0_4px_14px_-4px_rgba(122,86,66,0.45)] transition-all cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              Tambah User
+            </button>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 cursor-pointer"
+        <FilterPanel
+          open={filterOpen}
+          onClose={() => setFilterOpen(false)}
+          activeCount={activeFilterCount}
+          onReset={() => {
+            setRoleFilter('');
+            setPage(1);
+          }}
         >
-          <Plus className="w-4 h-4" />
-          Tambah User
-        </button>
+          <FilterField label="Role Pengguna">
+            <select
+              value={roleFilter}
+              onChange={(e) => {
+                setRoleFilter(e.target.value);
+                setPage(1);
+              }}
+              className={filterControlClass}
+            >
+              <option value="">Semua Role</option>
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </FilterField>
+          <FilterField label="Urutkan Berdasarkan">
+            <select
+              value={sort.column}
+              onChange={(e) => {
+                setSort((prev) => ({ ...prev, column: e.target.value }));
+                setPage(1);
+              }}
+              className={filterControlClass}
+            >
+              <option value="created_at">Tanggal Terdaftar</option>
+              <option value="name">Nama</option>
+              <option value="email">Email</option>
+            </select>
+          </FilterField>
+          <FilterField label="Arah Urutan">
+            <select
+              value={sort.dir}
+              onChange={(e) => {
+                setSort((prev) => ({ ...prev, dir: e.target.value }));
+                setPage(1);
+              }}
+              className={filterControlClass}
+            >
+              <option value="desc">Terbaru / Z–A</option>
+              <option value="asc">Terlama / A–Z</option>
+            </select>
+          </FilterField>
+        </FilterPanel>
       </div>
 
-      <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-xs">
+      <div className="card-soft rounded-2xl overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20 text-zinc-500 gap-2">
-            <Loader2 className="w-5 h-5 animate-spin text-zinc-950" />
+          <div className="flex items-center justify-center py-20 text-[#8C7059] gap-2">
+            <Loader2 className="w-5 h-5 animate-spin text-[#7A4F32]" />
             <span className="text-xs font-medium">Memuat data user...</span>
           </div>
         ) : rows.length === 0 ? (
@@ -199,7 +253,7 @@ export default function UsersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase tracking-wider">
+              <thead className="bg-[#FFFBF5] border-b border-[#EDE2D5] text-[#8C7059] uppercase tracking-wider">
                 <tr>
                   <SortHeader column="name" label="Nama" sort={sort} onSort={handleSort} className="px-5 py-3 font-semibold" />
                   <SortHeader column="email" label="Email" sort={sort} onSort={handleSort} className="px-4 py-3 font-semibold" />
@@ -208,43 +262,45 @@ export default function UsersPage() {
                   <th className="px-5 py-3 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-[#F2E9DE]">
                 {rows.map((u) => {
                   const isSelf = currentUser?.id === u.id;
                   return (
-                    <tr key={u.id} className="hover:bg-zinc-50/80 transition-colors">
-                      <td className="px-5 py-3.5 font-semibold text-zinc-950">{u.name}</td>
-                      <td className="px-4 py-3.5 text-zinc-600">{u.email}</td>
+                    <tr key={u.id} className="hover:bg-[#FFFBF5] transition-colors">
+                      <td className="px-5 py-3.5 font-semibold text-[#4A3323]">{u.name}</td>
+                      <td className="px-4 py-3.5 text-[#6D5642]">{u.email}</td>
                       <td className="px-4 py-3.5 text-center">
                         <span
                           className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                             u.role === 'Super Admin'
-                              ? 'bg-zinc-950 text-white'
-                              : 'bg-zinc-100 border border-zinc-200 text-zinc-800'
+                              ? 'bg-[#FDE4EC] text-[#9E4A65]'
+                              : u.role === 'Admin'
+                              ? 'bg-[#E1EEF9] text-[#355A7D]'
+                              : 'bg-[#DFF0E5] text-[#3C694B]'
                           }`}
                         >
                           {u.role}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-zinc-500 tabular-nums">
+                      <td className="px-4 py-3.5 text-[#8C7059] tabular-nums">
                         {formatDateShort(u.created_at)}
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         {isSelf ? (
-                          <span className="text-[11px] text-zinc-400 font-medium">Akun Anda</span>
+                          <span className="text-[11px] text-[#A48B73] font-medium">Akun Anda</span>
                         ) : (
                           <div className="inline-flex items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() => openEdit(u)}
-                              className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 cursor-pointer"
+                              className="p-1.5 rounded-xl border border-[#E8DDD0] text-[#7A5E46] hover:text-[#4A3323] hover:bg-[#FFE7B3]/40 transition-colors cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" />
                             </button>
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(u)}
-                              className="p-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 cursor-pointer"
+                              className="p-1.5 rounded-xl border border-[#E8DDD0] text-[#7A5E46] hover:text-[#8F3A52] hover:bg-[#FFD6E0]/50 hover:border-[#F4A8BC] transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -335,14 +391,14 @@ export default function UsersPage() {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-lg text-xs font-semibold border border-zinc-200 text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold border border-[#E8DDD0] bg-[#FFFBF5] text-[#5C3A23] hover:bg-[#F5EDE4] cursor-pointer transition-colors"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-950 text-white hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#7A4F32] text-white hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] cursor-pointer disabled:opacity-50 transition-all"
             >
               {saving ? 'Menyimpan...' : 'Simpan User'}
             </button>

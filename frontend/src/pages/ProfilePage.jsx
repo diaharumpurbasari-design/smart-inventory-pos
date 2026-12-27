@@ -67,12 +67,14 @@ export default function ProfilePage() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-page-in">
       <form
         onSubmit={handleProfileSubmit}
-        className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs space-y-4"
+        className="card-soft rounded-2xl p-6 space-y-4"
         noValidate
       >
-        <div className="flex items-center gap-2.5 border-b border-zinc-200 pb-4">
-          <User className="w-4 h-4 text-zinc-900" />
-          <h2 className="text-base font-semibold text-zinc-950">Informasi Akun</h2>
+        <div className="flex items-center gap-2.5 border-b border-[#EDE2D5] pb-4">
+          <div className="w-8 h-8 rounded-xl bg-[#FFE7B3]/70 flex items-center justify-center">
+            <User className="w-4 h-4 text-[#7A4F32]" />
+          </div>
+          <h2 className="text-base font-semibold text-[#4A3323]">Informasi Akun</h2>
         </div>
 
         <Field label="Nama Lengkap" name="name" errors={profileErrors} required>
@@ -101,7 +103,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7A4F32] text-white text-xs font-semibold hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] transition-all cursor-pointer disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
             {savingProfile ? 'Menyimpan...' : 'Simpan Profil'}
@@ -111,12 +113,14 @@ export default function ProfilePage() {
 
       <form
         onSubmit={handlePasswordSubmit}
-        className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs space-y-4"
+        className="card-soft rounded-2xl p-6 space-y-4"
         noValidate
       >
-        <div className="flex items-center gap-2.5 border-b border-zinc-200 pb-4">
-          <KeyRound className="w-4 h-4 text-zinc-900" />
-          <h2 className="text-base font-semibold text-zinc-950">Ubah Password</h2>
+        <div className="flex items-center gap-2.5 border-b border-[#EDE2D5] pb-4">
+          <div className="w-8 h-8 rounded-xl bg-[#FFD6E0]/70 flex items-center justify-center">
+            <KeyRound className="w-4 h-4 text-[#8F3A52]" />
+          </div>
+          <h2 className="text-base font-semibold text-[#4A3323]">Ubah Password</h2>
         </div>
 
         <Field label="Password Saat Ini" name="current_password" errors={passErrors} required>
@@ -158,7 +162,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingPass}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7A4F32] text-white text-xs font-semibold hover:bg-[#5C3A23] shadow-[0_4px_14px_-4px_rgba(122,79,50,0.45)] transition-all cursor-pointer disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
             {savingPass ? 'Memperbarui...' : 'Update Password'}

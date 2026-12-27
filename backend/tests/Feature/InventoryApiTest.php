@@ -259,6 +259,11 @@ class InventoryApiTest extends TestCase
         $this->apiRequest('DELETE', "/api/items/{$item->id}", $adminToken)
             ->assertUnprocessable();
 
+        // User kasir yang sudah punya transaksi tidak boleh dihapus agar riwayat tetap utuh
+        $superToken = $this->loginAs('super@test.com');
+        $this->apiRequest('DELETE', "/api/users/{$this->kasir->id}", $superToken)
+            ->assertUnprocessable();
+
         // Dashboard endpoint mengembalikan ringkasan & data grafik 7 hari
         $this->apiRequest('GET', '/api/dashboard', $kasirToken)
             ->assertOk()

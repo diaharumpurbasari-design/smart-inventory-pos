@@ -5,9 +5,9 @@ import {
   ArrowRight,
   BarChart3,
   Boxes,
+  FileText,
   Loader2,
   Package,
-  Receipt,
   Wallet,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -33,8 +33,8 @@ export default function DashboardPage() {
 
   if (loading || !data) {
     return (
-      <div className="flex items-center justify-center py-24 text-zinc-500 gap-2.5">
-        <Loader2 className="w-5 h-5 animate-spin text-zinc-950" />
+      <div className="flex items-center justify-center py-24 text-[#8C7059] gap-2.5">
+        <Loader2 className="w-5 h-5 animate-spin text-[#7A4F32]" />
         <span className="text-sm font-medium">Memuat ringkasan sistem...</span>
       </div>
     );
@@ -54,53 +54,67 @@ export default function DashboardPage() {
           value={formatNumber(ringkasan.total_items)}
           subtitle={`${formatNumber(ringkasan.total_categories)} kategori terdaftar`}
           icon={Package}
+          accent="sage"
+          delay={0}
         />
         <StatCard
           title="Total Unit Stok"
           value={formatNumber(ringkasan.total_stock)}
           subtitle={`Nilai aset ${formatRupiah(ringkasan.inventory_value, currency)}`}
           icon={Boxes}
+          accent="sky"
+          delay={60}
         />
         <StatCard
           title="Stok Menipis"
           value={formatNumber(ringkasan.low_stock_count)}
           subtitle="Barang di bawah batas minimum"
           icon={AlertTriangle}
+          accent="blush"
+          delay={120}
         />
         <StatCard
           title="Total Penjualan"
           value={formatRupiah(ringkasan.total_revenue, currency)}
           subtitle={`${formatNumber(ringkasan.total_transactions)} transaksi tercatat`}
           icon={Wallet}
+          accent="choco"
+          delay={180}
         />
       </div>
 
       {/* Visualisasi Statistik */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
         {/* Grafik Aktivitas Stok 7 Hari */}
-        <div className="lg:col-span-2 bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs">
+        <div className="lg:col-span-2 card-soft rounded-2xl p-6 flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
-              <h2 className="text-base font-semibold text-zinc-950">
+              <h2 className="text-base font-semibold text-[#4A3323]">
                 Pergerakan Stok 7 Hari Terakhir
               </h2>
-              <p className="text-xs text-zinc-500 mt-0.5">
+              <p className="text-xs text-[#8C7059] mt-0.5">
                 Perbandingan mutasi barang masuk dan barang keluar harian
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs font-medium text-zinc-600">
+            <div className="flex items-center gap-4 text-xs font-semibold text-[#6D5642]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-zinc-950" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#7A4F32]" />
                 Masuk
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-zinc-300 border border-zinc-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#F4A8BC]" />
                 Keluar
               </span>
             </div>
           </div>
 
-          <div className="h-48 flex items-end gap-2 sm:gap-4 border-b border-zinc-200 pb-2 px-1">
+          <div className="relative h-48 flex items-end gap-2 sm:gap-4 border-b border-[#EDE2D5] pb-2 px-1">
+            <div className="pointer-events-none absolute inset-x-0 top-0 bottom-2 flex flex-col justify-between">
+              <div className="border-t border-dashed border-[#F2E9DE]" />
+              <div className="border-t border-dashed border-[#F2E9DE]" />
+              <div className="border-t border-dashed border-[#F2E9DE]" />
+              <div />
+            </div>
             {chart_7_days.map((day, idx) => {
               const inHeight = (day.in / maxBar) * 100;
               const outHeight = (day.out / maxBar) * 100;
@@ -110,18 +124,18 @@ export default function DashboardPage() {
                   className="flex-1 h-full flex items-end justify-center gap-1.5 group relative"
                 >
                   <div
-                    className="w-3.5 sm:w-5 bg-zinc-950 rounded-t-md animate-bar-up transition-opacity group-hover:opacity-85"
+                    className="w-3.5 sm:w-5 bg-[#7A4F32] rounded-t-lg animate-bar-up transition-opacity group-hover:opacity-85"
                     style={{
-                      height: `${Math.max(inHeight, day.in > 0 ? 4 : 0)}%`,
-                      animationDelay: `${idx * 40}ms`,
+                      height: `${Math.max(inHeight, day.in > 0 ? 5 : 0)}%`,
+                      animationDelay: `${idx * 45}ms`,
                     }}
                     title={`${formatDateShort(day.date)} — Masuk: ${day.in} unit`}
                   />
                   <div
-                    className="w-3.5 sm:w-5 bg-zinc-300 border border-zinc-400/60 rounded-t-md animate-bar-up transition-opacity group-hover:opacity-85"
+                    className="w-3.5 sm:w-5 bg-[#F4A8BC] rounded-t-lg animate-bar-up transition-opacity group-hover:opacity-85"
                     style={{
-                      height: `${Math.max(outHeight, day.out > 0 ? 4 : 0)}%`,
-                      animationDelay: `${idx * 40 + 40}ms`,
+                      height: `${Math.max(outHeight, day.out > 0 ? 5 : 0)}%`,
+                      animationDelay: `${idx * 45 + 45}ms`,
                     }}
                     title={`${formatDateShort(day.date)} — Keluar: ${day.out} unit`}
                   />
@@ -132,7 +146,7 @@ export default function DashboardPage() {
           <div className="flex gap-2 sm:gap-4 pt-2.5 px-1">
             {chart_7_days.map((day) => (
               <div key={day.date} className="flex-1 text-center">
-                <span className="text-[10px] sm:text-[11px] font-medium text-zinc-500 tabular-nums">
+                <span className="text-[10px] sm:text-[11px] font-medium text-[#8C7059] tabular-nums">
                   {new Date(`${day.date}T00:00:00`).toLocaleDateString('id-ID', {
                     day: '2-digit',
                     month: 'short',
@@ -144,33 +158,34 @@ export default function DashboardPage() {
         </div>
 
         {/* Distribusi Kategori */}
-        <div className="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs flex flex-col">
+        <div className="card-soft rounded-2xl p-6 flex flex-col">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="text-base font-semibold text-zinc-950">Barang per Kategori</h2>
-              <p className="text-xs text-zinc-500 mt-0.5">Sebaran item & unit stok</p>
+              <h2 className="text-base font-semibold text-[#4A3323]">Barang per Kategori</h2>
+              <p className="text-xs text-[#8C7059] mt-0.5">Sebaran item & unit stok</p>
             </div>
-            <BarChart3 className="w-4 h-4 text-zinc-400" />
+            <BarChart3 className="w-4 h-4 text-[#A48B73]" />
           </div>
 
           <div className="space-y-4 flex-1">
             {items_per_category.length === 0 ? (
               <EmptyState title="Belum ada kategori" description="Tambahkan kategori terlebih dahulu." />
             ) : (
-              items_per_category.map((cat) => {
+              items_per_category.map((cat, idx) => {
                 const pct = Math.round((cat.items_count / maxCategoryItems) * 100);
+                const barColors = ['bg-[#7A5642]', 'bg-[#83BA95]', 'bg-[#86B0DA]', 'bg-[#E39BB2]'];
                 return (
                   <div key={cat.id} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-zinc-900 truncate">{cat.name}</span>
-                      <span className="text-zinc-500 tabular-nums shrink-0">
+                      <span className="font-semibold text-[#4A3323] truncate">{cat.name}</span>
+                      <span className="text-[#8C7059] tabular-nums shrink-0">
                         {cat.items_count} item · {formatNumber(cat.total_stock)} unit
                       </span>
                     </div>
-                    <div className="h-2 w-full bg-zinc-100 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-[#F5EDE4] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-zinc-950 rounded-full transition-all duration-500"
-                        style={{ width: `${Math.max(pct, cat.items_count > 0 ? 6 : 0)}%` }}
+                        className={`h-full ${barColors[idx % barColors.length]} rounded-full transition-all duration-700`}
+                        style={{ width: `${Math.max(pct, cat.items_count > 0 ? 8 : 0)}%` }}
                       />
                     </div>
                   </div>
@@ -182,16 +197,23 @@ export default function DashboardPage() {
       </div>
 
       {/* Tabel Bawah: Peringatan Stok Menipis & Transaksi Terbaru */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-xs">
-          <div className="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        <div className="card-soft rounded-2xl overflow-hidden flex flex-col h-full">
+          <div className="px-6 py-4 border-b border-[#EDE2D5] flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-zinc-950">Peringatan Stok Menipis</h2>
-              <p className="text-xs text-zinc-500">Barang dengan stok di bawah atau sama dengan batas minimum</p>
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-[#4A3323]">Peringatan Stok Menipis</h2>
+                {ringkasan.low_stock_count > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#FDE4EC] text-[#9E4A65] text-[10px] font-bold tabular-nums">
+                    {ringkasan.low_stock_count} barang
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-[#8C7059]">Barang dengan stok di bawah atau sama dengan batas minimum</p>
             </div>
             <Link
               to="/items?low_stock=1"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-zinc-950"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#7A4F32] hover:text-[#5C3A23]"
             >
               Semua <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -205,24 +227,24 @@ export default function DashboardPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase tracking-wider">
+                <thead className="bg-[#FFFBF5] border-b border-[#EDE2D5] text-[#8C7059] uppercase tracking-wider">
                   <tr>
                     <th className="px-5 py-3 font-semibold">Barang</th>
                     <th className="px-4 py-3 font-semibold text-center">Stok</th>
                     <th className="px-5 py-3 font-semibold text-right">Tindakan</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100">
+                <tbody className="divide-y divide-[#F2E9DE]">
                   {low_stock_items.map((item) => (
-                    <tr key={item.id} className="hover:bg-zinc-50/80 transition-colors">
+                    <tr key={item.id} className="hover:bg-[#FFFBF5] transition-colors">
                       <td className="px-5 py-3">
-                        <p className="font-semibold text-zinc-950">{item.name}</p>
-                        <p className="text-[11px] text-zinc-500">
+                        <p className="font-semibold text-[#4A3323]">{item.name}</p>
+                        <p className="text-[11px] text-[#9A7E66]">
                           {item.sku} · {item.category?.name || '-'}
                         </p>
                       </td>
                       <td className="px-4 py-3 text-center tabular-nums">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-zinc-900 bg-zinc-950 text-white text-[11px] font-semibold">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFD6E0]/80 text-[#8F3A52] text-[11px] font-semibold">
                           {item.stock} / min {item.min_stock}
                         </span>
                       </td>
@@ -230,12 +252,12 @@ export default function DashboardPage() {
                         {canManageInventory ? (
                           <Link
                             to={`/mutations?item_id=${item.id}`}
-                            className="inline-flex items-center px-3 py-1.5 rounded-lg border border-zinc-200 text-[11px] font-semibold text-zinc-900 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors"
+                            className="inline-flex items-center px-3 py-1.5 rounded-xl border border-[#E8DDD0] bg-[#FFFBF5] text-[11px] font-semibold text-[#5C3A23] hover:bg-[#7A4F32] hover:text-white hover:border-[#7A4F32] transition-colors"
                           >
                             Restock
                           </Link>
                         ) : (
-                          <span className="text-[11px] text-zinc-400">Perlu Restock</span>
+                          <span className="text-[11px] text-[#A48B73]">Perlu Restock</span>
                         )}
                       </td>
                     </tr>
@@ -246,16 +268,16 @@ export default function DashboardPage() {
           )}
         </div>
 
-        <div className="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-xs">
-          <div className="px-6 py-4 border-b border-zinc-200 flex items-center justify-between">
+        <div className="card-soft rounded-2xl overflow-hidden flex flex-col h-full">
+          <div className="px-6 py-4 border-b border-[#EDE2D5] flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-zinc-950">Transaksi Terbaru</h2>
-              <p className="text-xs text-zinc-500">5 transaksi kasir paling akhir</p>
+              <h2 className="text-sm font-semibold text-[#4A3323]">Transaksi Terbaru</h2>
+              <p className="text-xs text-[#8C7059]">5 transaksi kasir paling akhir</p>
             </div>
             {canManageInventory && (
               <Link
                 to="/reports"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-zinc-950"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#7A4F32] hover:text-[#5C3A23]"
               >
                 Laporan <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -264,33 +286,33 @@ export default function DashboardPage() {
 
           {recent_transactions.length === 0 ? (
             <EmptyState
-              icon={Receipt}
+              icon={FileText}
               title="Belum ada transaksi"
               description="Transaksi penjualan dari Kasir POS akan tampil di sini."
             />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase tracking-wider">
+                <thead className="bg-[#FFFBF5] border-b border-[#EDE2D5] text-[#8C7059] uppercase tracking-wider">
                   <tr>
                     <th className="px-5 py-3 font-semibold">Invoice</th>
                     <th className="px-4 py-3 font-semibold">Kasir</th>
                     <th className="px-5 py-3 font-semibold text-right">Total</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100">
+                <tbody className="divide-y divide-[#F2E9DE]">
                   {recent_transactions.map((trx) => (
-                    <tr key={trx.id} className="hover:bg-zinc-50/80 transition-colors">
+                    <tr key={trx.id} className="hover:bg-[#FFFBF5] transition-colors">
                       <td className="px-5 py-3">
-                        <p className="font-semibold text-zinc-950 tabular-nums">
+                        <p className="font-semibold text-[#4A3323] tabular-nums">
                           {trx.invoice_number}
                         </p>
-                        <p className="text-[11px] text-zinc-500 tabular-nums">
+                        <p className="text-[11px] text-[#9A7E66] tabular-nums">
                           {formatDateTime(trx.created_at)}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-zinc-700">{trx.user?.name || '-'}</td>
-                      <td className="px-5 py-3 text-right font-semibold text-zinc-950 tabular-nums">
+                      <td className="px-4 py-3 text-[#6D5642]">{trx.user?.name || '-'}</td>
+                      <td className="px-5 py-3 text-right font-semibold text-[#4A3323] tabular-nums">
                         {formatRupiah(trx.total_amount, currency)}
                       </td>
                     </tr>
