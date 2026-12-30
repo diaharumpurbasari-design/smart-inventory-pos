@@ -1,21 +1,38 @@
-# Smart Inventory & Stock Mutation System
+# Smart Inventory & POS — Backend (Laravel 12 REST API)
 
-Sistem Informasi Manajemen Inventaris dan Mutasi Stok Barang berbasis Web yang dilengkapi dengan Role-Based Access Control (RBAC). 
+Backend REST API untuk aplikasi **Smart Inventory & POS** (Proyek Akhir / UAS Pemrograman Web Tingkat Mahir).
 
-## Fitur Utama
-- **Multi-Role Authentication:** Super Admin & Kasir.
-- **Manajemen Barang & Kategori:** CRUD data master dengan relasi.
-- **Mutasi Stok / Transaksi Kasir:** Pencatatan barang masuk dan keluar.
-- **Laporan & Export:** Cetak struk dan laporan PDF.
-- **Keamanan:** Proteksi route, registrasi publik ditutup.
+## Spesifikasi Teknis
+- **Framework:** Laravel 12 (PHP 8.2.12 — disetujui dosen pengampu)
+- **Database:** MySQL / MariaDB (`db_sistem_terintegrasi` — 14 file migration, 22 tabel fisik, 10 entitas inti pada ERD utama)
+- **Autentikasi:** JWT (`php-open-source-saver/jwt-auth`)
+- **Otorisasi:** Spatie Laravel Permission (3 role: **Super Admin**, **Admin**, **Kasir**)
 
-## Prasyarat
-- PHP >= 8.2
-- Composer
-- MySQL Database
+## Modul CRUD Lengkap (4 Modul)
+1. **Kategori Barang** (`/api/categories`) — *Admin & Super Admin*
+2. **Data Supplier** (`/api/suppliers`) — *Admin & Super Admin*
+3. **Daftar Barang** (`/api/items` + upload foto + CSV) — *Admin & Super Admin* (`Kasir`: read-only)
+4. **Manajemen User** (`/api/users`) — *khusus Super Admin*
 
-## Cara Instalasi & Menjalankan Proyek
+## Akun Demo (Password: `password123`)
 
-1. **Clone & Install Dependencies**
-   ```bash
-   composer install
+| Nama | Role | Email |
+| :--- | :--- | :--- |
+| Dia Harum | Super Admin | `superadmin@tes.com` |
+| Ghina Alyana | Admin | `admin@tes.com` |
+| Najla Amalia | Kasir | `kasir@tes.com` |
+
+## Cara Menjalankan Backend
+
+```powershell
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan jwt:secret
+php artisan storage:link
+php artisan serve --port=8000
+```
+
+- Sesuaikan kredensial database pada `.env` (`DB_DATABASE=db_sistem_terintegrasi`).
+- Import `db_sistem_terintegrasi.sql` di phpMyAdmin **atau** jalankan `php artisan migrate --seed` pada database kosong.
+- Jalankan pengujian otomatis backend dengan: `php artisan test` (hasil terakhir: **7 passed, 76 assertions**).
