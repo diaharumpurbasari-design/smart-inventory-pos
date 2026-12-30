@@ -21,6 +21,7 @@ class ItemController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $categoryId = $request->query('category_id');
+        $supplierId = $request->query('supplier_id');
         $lowStock = $request->boolean('low_stock');
         $inStockOnly = $request->boolean('in_stock');
         $sort = in_array($request->query('sort'), self::ALLOWED_SORTS, true)
@@ -29,8 +30,9 @@ class ItemController extends Controller
         $dir = $request->query('dir') === 'asc' ? 'asc' : 'desc';
 
         $query = Item::query()
-            ->with('category:id,name')
+            ->with(['category:id,name', 'supplier:id,name'])
             ->when($categoryId, fn ($q) => $q->where('category_id', $categoryId))
+            ->when($supplierId, fn ($q) => $q->where('supplier_id', $supplierId))
             ->when($lowStock, fn ($q) => $q->whereColumn('stock', '<=', 'min_stock'))
             ->when($inStockOnly, fn ($q) => $q->where('stock', '>', 0))
             ->when($search !== '', function ($q) use ($search) {
@@ -64,6 +66,7 @@ class ItemController extends Controller
     {
         $item = Item::with([
             'category:id,name',
+            'supplier:id,name',
             'mutations' => fn ($q) => $q->with('user:id,name')->latest()->limit(15),
         ])->findOrFail($id);
 
@@ -77,6 +80,7 @@ class ItemController extends Controller
     {
         $validated = $request->validate([
             'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'supplier_id' => ['nullable', 'integer', 'exists:suppliers,id'],
             'sku' => ['nullable', 'string', 'max:50', 'unique:items,sku'],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1000'],
@@ -95,7 +99,7 @@ class ItemController extends Controller
             $validated['photo'] = $request->file('photo')->store('items', 'public');
         }
 
-        $item = Item::create($validated)->load('category:id,name');
+        $item = Item::create($validated)->load(['category:id,name', 'supplier:id,name']);
 
         ActivityLog::log('Buat', 'Daftar Barang', "Menambahkan barang {$item->name} (stok awal {$item->stock})", $item->sku);
 
@@ -113,6 +117,7 @@ class ItemController extends Controller
         // Stok tidak diubah langsung dari form barang; perubahan stok dicatat lewat Mutasi Stok atau Kasir.
         $validated = $request->validate([
             'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'supplier_id' => ['nullable', 'integer', 'exists:suppliers,id'],
             'sku' => ['required', 'string', 'max:50', Rule::unique('items', 'sku')->ignore($item->id)],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1000'],
@@ -132,7 +137,7 @@ class ItemController extends Controller
         }
 
         $item->update($validated);
-        $item->load('category:id,name');
+        $item->load(['category:id,name', 'supplier:id,name']);
 
         ActivityLog::log('Ubah', 'Daftar Barang', "Memperbarui data barang {$item->name}", $item->sku);
 
