@@ -270,4 +270,48 @@ class InventoryApiTest extends TestCase
             ->assertJsonPath('data.ringkasan.total_transactions', 1)
             ->assertJsonCount(7, 'data.chart_7_days');
     }
+
+    public function test_supplier_crud_delete_guard_and_rbac(): void
+    {
+        $adminToken = $this->loginAs('admin@test.com');
+        $kasirToken = $this->loginAs('kasir@test.com');
+        $cat = Category::create(['name' => 'Kertas']);
+
+        // Kasir ditolak membuat supplier (403)
+        $this->apiRequest('POST', '/api/suppliers', $kasirToken, [
+            'name' => 'PT Uji Coba',
+        ])->assertForbidden();
+
+        // Admin membuat supplier baru (201)
+        $createRes = $this->apiRequest('POST', '/api/suppliers', $adminToken, [
+            'name' => 'PT Pemasok Uji',
+            'phone' => '021-999999',
+            'email' => 'uji@pemasok.id',
+            'address' => 'Jakarta',
+        ])->assertCreated()->assertJsonPath('data.name', 'PT Pemasok Uji');
+        $supplierId = $createRes->json('data.id');
+
+        // Admin mengubah supplier (200)
+        $this->apiRequest('PUT', "/api/suppliers/{$supplierId}", $adminToken, [
+            'name' => 'PT Pemasok Updated',
+            'phone' => '021-888888',
+        ])->assertOk()->assertJsonPath('data.name', 'PT Pemasok Updated');
+
+        // Hubungkan barang ke supplier -> hapus supplier wajib ditolak (422)
+        $item = Item::create([
+            'category_id' => $cat->id,
+            'supplier_id' => $supplierId,
+            'sku' => 'SUP-01',
+            'name' => 'Kertas A4',
+            'price' => 45000,
+            'stock' => 10,
+        ]);
+        $this->apiRequest('DELETE', "/api/suppliers/{$supplierId}", $adminToken)
+            ->assertUnprocessable();
+
+        // Hapus barang dulu -> supplier bisa dihapus (200)
+        $item->delete();
+        $this->apiRequest('DELETE', "/api/suppliers/{$supplierId}", $adminToken)
+            ->assertOk();
+    }
 }
