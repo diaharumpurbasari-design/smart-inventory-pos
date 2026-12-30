@@ -40,9 +40,16 @@ class Item extends Model
 
     protected function photoUrl(): Attribute
     {
-        return Attribute::get(
-            fn () => $this->photo ? Storage::disk('public')->url($this->photo) : null
-        );
+        return Attribute::get(function () {
+            if (!$this->photo) {
+                return null;
+            }
+            $relative = 'storage/' . ltrim($this->photo, '/');
+            if (app()->runningInConsole() || !request()) {
+                return Storage::disk('public')->url($this->photo);
+            }
+            return url($relative);
+        });
     }
 
     protected function isLowStock(): Attribute
