@@ -21,6 +21,7 @@ import {
   getCategoriesAPI,
   getItemDetailAPI,
   getItemsAPI,
+  getSuppliersAPI,
   importItemsCsvAPI,
   updateItemAPI,
 } from '../services/endpoints';
@@ -45,6 +46,7 @@ import {
 
 const EMPTY_FORM = {
   category_id: '',
+  supplier_id: '',
   sku: '',
   name: '',
   description: '',
@@ -64,12 +66,14 @@ export default function ItemsPage() {
 
   const [rows, setRows] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
   const [meta, setMeta] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [search, setSearch] = useState('');
   const [keyword, setKeyword] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
+  const [supplierFilter, setSupplierFilter] = useState('');
   const [lowStockOnly, setLowStockOnly] = useState(searchParams.get('low_stock') === '1');
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
@@ -83,7 +87,7 @@ export default function ItemsPage() {
     setPage(1);
   }, [searchParams]);
 
-  const activeFilterCount = [categoryFilter, lowStockOnly ? '1' : ''].filter(Boolean).length;
+  const activeFilterCount = [categoryFilter, supplierFilter, lowStockOnly ? '1' : ''].filter(Boolean).length;
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -124,6 +128,9 @@ export default function ItemsPage() {
     getCategoriesAPI({ all: 1 })
       .then((res) => setCategories(res.data.data || []))
       .catch(() => {});
+    getSuppliersAPI({ all: 1 })
+      .then((res) => setSuppliers(res.data.data || []))
+      .catch(() => {});
   }, []);
 
   const loadData = useCallback(async () => {
@@ -132,6 +139,7 @@ export default function ItemsPage() {
       const res = await getItemsAPI({
         search: keyword || undefined,
         category_id: categoryFilter || undefined,
+        supplier_id: supplierFilter || undefined,
         low_stock: lowStockOnly ? 1 : undefined,
         page,
         per_page: perPage,
@@ -145,7 +153,7 @@ export default function ItemsPage() {
     } finally {
       setLoading(false);
     }
-  }, [keyword, categoryFilter, lowStockOnly, page, perPage, sort, toast]);
+  }, [keyword, categoryFilter, supplierFilter, lowStockOnly, page, perPage, sort, toast]);
 
   useEffect(() => {
     loadData();
@@ -174,6 +182,7 @@ export default function ItemsPage() {
     setEditing(item);
     setForm({
       category_id: item.category_id ? String(item.category_id) : '',
+      supplier_id: item.supplier_id ? String(item.supplier_id) : '',
       sku: item.sku || '',
       name: item.name || '',
       description: item.description || '',
@@ -215,6 +224,7 @@ export default function ItemsPage() {
 
     const payload = {
       category_id: form.category_id,
+      supplier_id: form.supplier_id || '',
       sku: form.sku,
       name: form.name,
       description: form.description,
@@ -346,6 +356,7 @@ export default function ItemsPage() {
           activeCount={activeFilterCount}
           onReset={() => {
             setCategoryFilter('');
+            setSupplierFilter('');
             setLowStockOnly(false);
             setPage(1);
           }}
@@ -363,6 +374,24 @@ export default function ItemsPage() {
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
                   {cat.name}
+                </option>
+              ))}
+            </select>
+          </FilterField>
+
+          <FilterField label="Supplier">
+            <select
+              value={supplierFilter}
+              onChange={(e) => {
+                setSupplierFilter(e.target.value);
+                setPage(1);
+              }}
+              className={filterControlClass}
+            >
+              <option value="">Semua Supplier</option>
+              {suppliers.map((sup) => (
+                <option key={sup.id} value={sup.id}>
+                  {sup.name}
                 </option>
               ))}
             </select>
@@ -588,6 +617,23 @@ export default function ItemsPage() {
             />
           </Field>
 
+          <Field label="Supplier (Opsional)" name="supplier_id" errors={errors}>
+            <select
+              id="supplier_id"
+              name="supplier_id"
+              value={form.supplier_id}
+              onChange={handleChange}
+              className={inputClass(Boolean(errors.supplier_id))}
+            >
+              <option value="">Tanpa Supplier</option>
+              {suppliers.map((sup) => (
+                <option key={sup.id} value={sup.id}>
+                  {sup.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label={`Harga (${currency})`} name="price" errors={errors} required>
               <input
@@ -724,6 +770,12 @@ export default function ItemsPage() {
                   <span className="text-[#9A7E66] block">Kategori</span>
                   <span className="font-semibold text-[#4A3323]">
                     {detailItem.category?.name || '-'}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[#9A7E66] block">Supplier</span>
+                  <span className="font-semibold text-[#4A3323]">
+                    {detailItem.supplier?.name || '-'}
                   </span>
                 </div>
                 <div>
