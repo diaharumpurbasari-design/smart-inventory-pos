@@ -6,6 +6,7 @@ import AppLayout from './components/AppLayout';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import CategoriesPage from './pages/CategoriesPage';
+import SuppliersPage from './pages/SuppliersPage';
 import ItemsPage from './pages/ItemsPage';
 import MutationsPage from './pages/MutationsPage';
 import PosPage from './pages/PosPage';
@@ -34,6 +35,7 @@ export default function App() {
                 {/* Khusus Admin & Super Admin */}
                 <Route element={<ProtectedRoute allowedRoles={['Super Admin', 'Admin']} />}>
                   <Route path="/categories" element={<CategoriesPage />} />
+                  <Route path="/suppliers" element={<SuppliersPage />} />
                   <Route path="/mutations" element={<MutationsPage />} />
                   <Route path="/reports" element={<ReportsPage />} />
                 </Route>
