@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Item;
 use App\Models\Mutation;
 use App\Models\Setting;
+use App\Models\Supplier;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use App\Models\User;
@@ -58,6 +59,26 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        $suppliersData = [
+            ['PT Alat Tulis Nusantara', '021-5551234', 'sales@atknusantara.co.id', 'Jl. Industri No. 12, Jakarta Barat'],
+            ['CV Kertas Jaya Abadi', '021-5555678', 'order@kertasjaya.co.id', 'Jl. Daan Mogot KM 8, Tangerang'],
+            ['Toko Grosir Pelangi', '0812-9000-1122', 'grosir@pelangiatk.id', 'Jl. Pasar Baru No. 45, Jakarta Pusat'],
+            ['UD Sinar Edukasi', '0813-4567-8899', 'info@sinaredukasi.id', 'Jl. Raya Margonda No. 108, Depok'],
+        ];
+        $supModels = [];
+        foreach ($suppliersData as [$sName, $sPhone, $sEmail, $sAddr]) {
+            $supModels[$sName] = Supplier::updateOrCreate(
+                ['name' => $sName],
+                ['phone' => $sPhone, 'email' => $sEmail, 'address' => $sAddr]
+            );
+        }
+        $supByCategory = [
+            'Alat Tulis' => $supModels['PT Alat Tulis Nusantara']->id,
+            'Buku & Kertas' => $supModels['CV Kertas Jaya Abadi']->id,
+            'Perlengkapan Gambar' => $supModels['Toko Grosir Pelangi']->id,
+            'Aksesoris & Lainnya' => $supModels['UD Sinar Edukasi']->id,
+        ];
+
         $itemsData = [
             ['ATK-001', 'Alat Tulis', 'Pensil 2B Faber-Castell', 2500, 18, 5],
             ['ATK-002', 'Alat Tulis', 'Pulpen Hitam Snowman', 3000, 24, 6],
@@ -87,6 +108,7 @@ class DatabaseSeeder extends Seeder
                 ['sku' => $sku],
                 [
                     'category_id' => $catModels[$catName]->id,
+                    'supplier_id' => $supByCategory[$catName] ?? null,
                     'name' => $name,
                     'price' => $price,
                     'stock' => $stock,
