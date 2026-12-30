@@ -3,7 +3,7 @@
 Backend REST API untuk aplikasi **Smart Inventory & POS** (Proyek Akhir / UAS Pemrograman Web Tingkat Mahir).
 
 ## Spesifikasi Teknis
-- **Framework:** Laravel 12 (PHP 8.2.12 — disetujui dosen pengampu)
+- **Framework:** Laravel 12 (diizinkan oleh dosen pengampu). *Catatan: pengujian lokal di lingkungan pengembangan menggunakan XAMPP dengan PHP 8.2.12 — versi tersebut merupakan environment pengujian kami, bukan batas versi dari dosen.*
 - **Database:** MySQL / MariaDB (`db_sistem_terintegrasi` — 14 file migration, 22 tabel fisik, 10 entitas inti pada ERD utama)
 - **Autentikasi:** JWT (`php-open-source-saver/jwt-auth`)
 - **Otorisasi:** Spatie Laravel Permission (3 role: **Super Admin**, **Admin**, **Kasir**)
