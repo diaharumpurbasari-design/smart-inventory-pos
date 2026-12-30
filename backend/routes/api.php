@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\MutationController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SettingController;
+use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\TransactionController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,8 @@ Route::middleware('auth:api')->group(function () {
     // Barang & Kategori (Read-only untuk Kasir, full CRUD untuk Admin & Super Admin)
     Route::get('/categories', [CategoryController::class, 'index']);
     Route::get('/categories/{id}', [CategoryController::class, 'show'])->whereNumber('id');
+    Route::get('/suppliers', [SupplierController::class, 'index']);
+    Route::get('/suppliers/{id}', [SupplierController::class, 'show'])->whereNumber('id');
     Route::get('/items', [ItemController::class, 'index']);
     Route::get('/items/{id}', [ItemController::class, 'show'])->whereNumber('id');
 
@@ -42,6 +45,10 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/categories', [CategoryController::class, 'store']);
         Route::put('/categories/{id}', [CategoryController::class, 'update'])->whereNumber('id');
         Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])->whereNumber('id');
+
+        Route::post('/suppliers', [SupplierController::class, 'store']);
+        Route::put('/suppliers/{id}', [SupplierController::class, 'update'])->whereNumber('id');
+        Route::delete('/suppliers/{id}', [SupplierController::class, 'destroy'])->whereNumber('id');
 
         Route::get('/items/export/csv', [ItemController::class, 'exportCsv']);
         Route::post('/items/import/csv', [ItemController::class, 'importCsv']);
