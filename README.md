@@ -30,7 +30,7 @@ sistem-terintegrasi-uas/
 ### 1. Database MySQL / MariaDB
 1. Nyalakan **Apache & MySQL** di XAMPP Control Panel.
 2. Buat database kosong bernama **`db_sistem_terintegrasi`** di `http://localhost/phpmyadmin`.
-3. Import file **`backend/db_sistem_terintegrasi.sql`** (sudah berisi seluruh 10 tabel inti, 4 supplier, 20 barang, mutasi 7 hari, transaksi, dan log aktivitas).
+3. Import file **`backend/db_sistem_terintegrasi.sql`** (terdiri dari **14 file migration → 22 tabel fisik MySQL**, termasuk **10 entitas inti** pada ERD utama, tabel pivot Spatie Permission, dan tabel sistem Laravel; berisi 4 supplier, 20 barang dengan foto `1:1`, mutasi 7 hari, transaksi, dan log aktivitas).
 
 ### 2. Backend (`backend/`)
 ```powershell
