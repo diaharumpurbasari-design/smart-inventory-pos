@@ -15,6 +15,7 @@ class Item extends Model
 
     protected $fillable = [
         'category_id',
+        'supplier_id',
         'sku',
         'name',
         'photo',
@@ -69,6 +70,11 @@ class Item extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
     }
 
     public function mutations(): HasMany
