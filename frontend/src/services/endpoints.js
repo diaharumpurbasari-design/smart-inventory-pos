@@ -26,6 +26,12 @@ export const createCategoryAPI = (data) => api.post('/categories', data);
 export const updateCategoryAPI = (id, data) => api.put(`/categories/${id}`, data);
 export const deleteCategoryAPI = (id) => api.delete(`/categories/${id}`);
 
+// Suppliers
+export const getSuppliersAPI = (params = {}) => api.get('/suppliers', { params });
+export const createSupplierAPI = (data) => api.post('/suppliers', data);
+export const updateSupplierAPI = (id, data) => api.put(`/suppliers/${id}`, data);
+export const deleteSupplierAPI = (id) => api.delete(`/suppliers/${id}`);
+
 // Items
 export const getItemsAPI = (params = {}) => api.get('/items', { params });
 export const getItemDetailAPI = (id) => api.get(`/items/${id}`);
