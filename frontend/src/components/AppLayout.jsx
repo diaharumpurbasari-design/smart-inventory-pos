@@ -13,6 +13,7 @@ import {
   ShoppingBag,
   Store,
   Tags,
+  Truck,
   User as UserIcon,
   Users,
   X,
@@ -24,6 +25,7 @@ const PAGE_TITLES = {
   '/': { title: 'Dashboard', section: 'Utama' },
   '/items': { title: 'Daftar Barang', section: 'Inventori' },
   '/categories': { title: 'Kategori Barang', section: 'Inventori' },
+  '/suppliers': { title: 'Data Supplier', section: 'Inventori' },
   '/mutations': { title: 'Mutasi Stok', section: 'Inventori' },
   '/pos': { title: 'Kasir & Transaksi', section: 'Transaksi' },
   '/reports': { title: 'Laporan Penjualan', section: 'Transaksi' },
@@ -73,6 +75,9 @@ export default function AppLayout() {
         items: [
           ...(canManageInventory
             ? [{ to: '/categories', label: 'Kategori Barang', icon: Tags }]
+            : []),
+          ...(canManageInventory
+            ? [{ to: '/suppliers', label: 'Data Supplier', icon: Truck }]
             : []),
           { to: '/items', label: 'Daftar Barang', icon: Package },
           ...(canManageInventory
